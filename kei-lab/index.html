@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>軽貨物ドライバー研究所｜稼ぐ、節約する、学ぶ、楽しむ。</title>
+<meta name="claude:search" content="軽貨物ドライバー向けの総合Webサービスのデモサイト。利益診断、ガソリン代や車両維持費などの計算ツール、配達用品の比較、装備診断、軽バンの車内カスタマイズ、荷室積載パズル、配送会社経営ゲーム、経費管理をブラウザだけで使える。黒と白にオレンジのアクセントのストリート調デザイン。">
+<meta name="description" content="軽貨物ドライバー・個人事業主向けの無料ツールサイト。利益シミュレーター、ガソリン代計算、車両維持費計算、配達用品比較、装備診断、積載パズル、経営ゲーム、経費管理。">
+<!-- 課題提出用：検索エンジンに登録しない設定。一般公開時に index,follow へ変更 -->
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="軽貨物ドライバー研究所">
+<meta property="og:description" content="稼ぐ、節約する、学ぶ、楽しむ。軽貨物ドライバーのための便利ツール＆ゲームサイト">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"軽貨物ドライバー研究所","description":"軽貨物ドライバー向けの便利ツール・シミュレーション・ゲームサイト","inLanguage":"ja"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#0c0c0c);--card:light-dark(#ffffff,#171717);--ink:light-dark(#121212,#f3f3f3);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e2e0dc,#2a2a2a);--soft:light-dark(#ecebe7,#202020);--or:#ff5a00;--or2:light-dark(#d94a00,#ff7a2e);--sales:#ff5a00;--car:#2f7fe0;--biz:#18a058;--fun:#e0335a;--gear:#c8a000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}h1,.disp{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
+h2{font-size:clamp(22px,4vw,30px);font-family:"Dela Gothic One",sans-serif;font-weight:400}h3{font-size:17px;font-weight:900}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}.btn.k{background:var(--ink);color:var(--bg)}.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+label.f{display:block;font-size:14px;font-weight:700;margin-bottom:10px}label.f span{display:block;margin-bottom:4px}label.f span span{display:inline}
+.u{color:var(--mute);font-weight:500;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.tag.pr{background:#111;color:#fff}.tag.or{background:var(--or);color:#fff}
+.mute{color:var(--mute)}.small{font-size:13px}.err{color:#e0335a;font-size:13px;font-weight:700}
+.big{font-family:"Dela Gothic One",sans-serif;font-size:clamp(26px,5vw,38px);line-height:1.1}
+.bar{height:12px;border-radius:6px;background:var(--or)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--or);padding:6px 10px;background:var(--soft);border-radius:0 8px 8px 0;margin:12px 0}
+.sec{padding-block:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:40;background:#111;color:#fff;border-bottom:3px solid var(--or)}
+header.top .in{display:flex;align-items:center;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Dela Gothic One",sans-serif;font-size:17px;white-space:nowrap}
+.logo b{background:var(--or);color:#111;border-radius:6px;padding:0 6px;font-weight:400}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+nav.main{display:none;gap:2px;overflow-x:auto;flex:1}
+nav.main a{text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px;white-space:nowrap;color:#ddd}
+nav.main a.on,nav.main a:hover{background:#2a2a2a;color:#fff}
+.sp{flex:1}
+@media(min-width:1000px){nav.main{display:flex}.sp{display:none}body{padding-bottom:0}nav.bot{display:none!important}}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#111;color:#fff;display:grid;grid-template-columns:repeat(5,1fr);border-top:3px solid var(--or);padding-bottom:env(safe-area-inset-bottom)}
+nav.bot a,nav.bot button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:11px;font-weight:700;text-decoration:none;color:#bbb;background:none;border:0;cursor:pointer}
+nav.bot .on{color:var(--or)}
+.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
+.drawer .bk{position:absolute;inset:0;background:#0009}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(330px,88vw);background:var(--card);overflow-y:auto;padding:16px;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.drawer a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;text-decoration:none;font-weight:700}
+.drawer a:hover{background:var(--soft)}
+.crumb{font-size:13px;color:var(--mute);padding:12px 0 0}.crumb a{color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:80;background:#111;color:#fff;border:2px solid var(--or);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.modal{position:fixed;inset:0;z-index:70;background:#000a;display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%}
+footer{background:#111;color:#ccc;margin-top:40px;padding:30px 0 40px;font-size:14px}
+footer a{color:#ccc;text-decoration:none;margin-right:14px;line-height:2.4}
+</style>
+<header class="top"><div class="wrap in">
+<a class="logo" href="#home"><b>軽</b>軽貨物ドライバー研究所</a>
+<nav class="main" id="mnav"></nav><div class="sp"></div>
+<button class="ib" data-a="theme" aria-label="ライト・ダーク切替" id="thb"></button>
+<button class="ib" data-a="menu" aria-label="メニュー" id="mnb"></button>
+</div></header>
+<div class="drawer" id="drawer"><div class="bk" data-a="close"></div><div class="pn" id="dpn"></div></div>
+<main id="app"><div class="wrap sec"><p>読み込み中…</p></div></main>
+<footer><div class="wrap">
+<p class="disp" style="font-size:20px;color:#fff;margin:0 0 4px">軽貨物ドライバー研究所</p>
+<p style="margin:0 0 14px">稼ぐ、節約する、学ぶ、楽しむ。</p>
+<div><a href="#about">運営者情報</a><a href="#privacy">プライバシーポリシー</a><a href="#terms">利用規約</a><a href="#disclaimer">免責事項</a><a href="#ads">広告・アフィリエイトについて</a><a href="#contact">お問い合わせ</a><a href="#plans">料金プラン</a><a href="#config">設定</a></div>
+<p class="small" style="margin-top:14px">本サイトは課題提出用のデモ版です。掲載商品・価格・ゲーム内の企業や案件はすべて架空です。特定企業の公式サービスではありません。</p>
+</div></footer>
+<nav class="bot" id="bnav"></nav>
+<div id="toast" role="status"></div>
+<div class="modal" id="modal"><div class="card" id="mbox"></div></div>
+<style>
+/* ページ共通パーツ */
+.hero{background:#111;color:#fff;overflow:hidden;position:relative}
+.hero .in{display:grid;gap:20px;padding:34px 16px 30px;align-items:center}
+@media(min-width:820px){.hero .in{grid-template-columns:1fr 1.1fr;padding:56px 16px}}
+.hero h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:10px 0 12px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p.lead{color:#ccc;max-width:30em}
+.hero .road{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--or) 0 40px,transparent 40px 70px);opacity:.8;animation:rd 1.2s linear infinite}
+@keyframes rd{to{background-position:-70px 0}}
+.vanart{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.pill4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:820px){.pill4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pill4 a{display:block;text-decoration:none;border-radius:16px;padding:16px;color:#fff;min-height:118px}
+.pill4 b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px}
+.tc{display:flex;flex-direction:column;gap:6px;text-decoration:none;position:relative;border-top:5px solid var(--cc,var(--or));transition:transform .15s}
+.tc:hover{transform:translateY(-2px)}
+.tc .fv{position:absolute;right:8px;top:8px}
+.ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--cc,var(--or));color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.rc{background:var(--soft);border-radius:14px;padding:12px 14px}
+.rc .l{font-size:13px;font-weight:700;color:var(--mute)}
+.rc .v{font-family:"Dela Gothic One",sans-serif;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.rc.hi{background:var(--or);color:#fff}.rc.hi .l{color:#fff}
+.bars .br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars .br span:last-child{text-align:right;font-weight:700}
+.adslot{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:13px;margin:18px 0}
+.two{display:grid;gap:16px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+.fm{font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:12px}
+.lock{position:relative}.lock .cover{position:absolute;inset:0;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(3px);display:grid;place-items:center;text-align:center;border-radius:16px;padding:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+<style>
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+// ===== 基本ユーティリティ =====
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fin=n=>typeof n==='number'&&isFinite(n);
+const yen=n=>fin(n)?Math.round(n).toLocaleString('ja-JP')+'円':'—';
+const num=(n,d=1)=>fin(n)?(+n).toLocaleString('ja-JP',{maximumFractionDigits:d}):'—';
+const pct=n=>fin(n)?(n*100).toFixed(1)+'%':'—';
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ===== アイコン（オリジナルの線画SVG） =====
+const IP={home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',chart:'M4 20V10M10 20V4M16 20v-7M3 20h18',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h4',bag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',van:'M2 17V6h12l5 5h3v6M2 17h20M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14 6v5h5',puzzle:'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',building:'M4 21V5h10v16M14 9h6v12M7 8h2M7 12h2M7 16h2M17 13h1M17 17h1M2 21h20',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 13h2',book:'M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2M20 4v14h-7',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',star:'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',menu:'M4 6h16M4 12h16M4 18h16',moon:'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',x:'M6 6l12 12M18 6L6 18',rot:'M20 11A8 8 0 1 0 18 17M20 4v7h-7',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',plus:'M12 5v14M5 12h14',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6',game:'M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 11h.01M18 13h.01'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IP[n]||IP.star}"/></svg>`;
+
+// ===== 保存データ（LocalStorage） =====
+const KEY='kdl_v1';
+const DEF=()=>({theme:'',plan:'free',favs:[],recent:[],xp:0,visits:{last:'',streak:0,total:0},ach:[],counts:{},day:{d:'',c:{}},wk:{d:'',c:{}},toolIn:{},profit:null,pfav:[],cmp:[],gear:null,gearCheck:{},ledger:[],van:null,vanSlots:[],cargo:{best:{},stars:{},daily:{},sim:null},biz:null,seen:false});
+let S=DEF();
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')S=Object.assign(DEF(),o)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const premium=()=>S.plan!=='free';
+
+// ===== トースト・モーダル =====
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+let askCb=null;
+function ask(msg,cb,ok='実行する'){askCb=cb;modal(`<h3>確認</h3><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="mclose">キャンセル</button><button class="btn s p" data-a="askok">${esc(ok)}</button></div>`)}
+
+// ===== 継続利用（経験値・実績・ミッション） =====
+const TITLES=[[1,'見習いドライバー'],[3,'ルーキー'],[5,'一人前ドライバー'],[8,'ベテラン'],[12,'エースドライバー'],[18,'配送マイスター'],[25,'軽バンレジェンド']];
+const lvOf=xp=>Math.floor(Math.sqrt(xp/50))+1;
+const titleOf=lv=>TITLES.filter(t=>lv>=t[0]).pop()[1];
+function cnt(k){return S.counts[k]||0}
+function bump(k,xp=5){
+  S.counts[k]=(S.counts[k]||0)+1;
+  if(S.day.d!==today())S.day={d:today(),c:{}};
+  if(S.wk.d!==weekKey())S.wk={d:weekKey(),c:{}};
+  S.day.c[k]=(S.day.c[k]||0)+1;S.wk.c[k]=(S.wk.c[k]||0)+1;
+  const before=lvOf(S.xp);S.xp+=xp;const after=lvOf(S.xp);
+  save();
+  if(after>before)setTimeout(()=>toast(`レベルアップ！ Lv.${after}「${titleOf(after)}」`),400);
+  checkAch();
+}
+const ACH=[
+ ['t1','はじめての計算','計算ツールを使う',()=>cnt('tool')>=1],
+ ['t20','計算マニア','計算ツールを20回使う',()=>cnt('tool')>=20],
+ ['dg','自己分析','利益診断を受ける',()=>cnt('diag')>=1],
+ ['gr','準備万端','配達装備診断を受ける',()=>cnt('gear')>=1],
+ ['cp','比較上手','商品を2つ以上比較する',()=>S.cmp.length>=2],
+ ['vn','工房デビュー','軽バンのカスタマイズを保存',()=>S.vanSlots.length>=1],
+ ['c1','積載入門','積載パズルを1ステージクリア',()=>Object.keys(S.cargo.best).length>=1],
+ ['c10','積み込み名人','積載パズルを10ステージクリア',()=>Object.keys(S.cargo.best).length>=10],
+ ['c3s','完璧主義','星3つを5ステージで獲得',()=>Object.values(S.cargo.stars).filter(s=>s>=3).length>=5],
+ ['bz','社長就任','経営ゲームを開始',()=>!!S.biz],
+ ['bz5','中小企業','経営ゲームで資産500万円',()=>S.biz&&S.biz.peak>=5e6],
+ ['ld','記録の達人','経費管理に10件記録',()=>S.ledger.length>=10],
+ ['s3','三日坊主卒業','3日連続で訪問',()=>S.visits.streak>=3],
+ ['s7','常連さん','7日連続で訪問',()=>S.visits.streak>=7]];
+function checkAch(){for(const a of ACH){if(!S.ach.includes(a[0])&&a[3]()){S.ach.push(a[0]);S.xp+=20;save();setTimeout(()=>toast(`実績解除：${a[1]}`),900)}}}
+const DAILY=[['tool','計算ツールを1回使う',1],['cargo','積載パズルを1ステージクリア',1],['ledger','経費・売上を1件記録',1]];
+const WEEKLY=[['tool','計算ツールを10回使う',10],['cargo','積載パズルを5ステージクリア',5],['bizw','経営ゲームを8週進める',8],['diag','利益診断を2回受ける',2]];
+function mcount(scope,k){const o=scope==='d'?S.day:S.wk;const ok=scope==='d'?o.d===today():o.d===weekKey();return ok?(o.c[k]||0):0}
+function visit(){
+  const t=today();if(S.visits.last===t)return;
+  S.visits.streak=S.visits.last===yesterday()?S.visits.streak+1:1;S.visits.last=t;S.visits.total++;S.xp+=10;save();
+  setTimeout(()=>toast(`本日の訪問ボーナス +10XP（連続${S.visits.streak}日）`),700);checkAch();
+}
+function recent(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,8);save()}
+
+// ===== 計算ツール定義 =====
+// i: [キー, ラベル, 単位, 初期値]
+const CATS={sales:['売上・利益','var(--sales)','chart'],car:['車両・燃料','var(--car)','fuel'],biz:['個人事業主','var(--biz)','wallet']};
+const TAXT=[[1949000,.05,0],[3299000,.1,97500],[6949000,.2,427500],[8999000,.23,636000],[17999000,.33,1536000],[39999000,.4,2796000],[Infinity,.45,4796000]];
+const T=[
+{id:'daily',c:'sales',n:'日間売上計算',d:'配達個数と単価から1日の売上を計算',i:[['cnt','配達個数','個',120],['unit','1個あたり単価','円',150],['etc','その他収入（手当など）','円',0]],f:v=>{const s=v.cnt*v.unit+v.etc;return{r:[['日間売上',yen(s),1],['個数分',yen(v.cnt*v.unit)],['その他',yen(v.etc)]],fm:'日間売上 ＝ 配達個数 × 単価 ＋ その他収入'}}},
+{id:'monthly',c:'sales',n:'月間売上計算',d:'1日の売上と稼働日数から月の売上',i:[['day','1日の売上','円',18000],['days','月間稼働日数','日',22]],f:v=>({r:[['月間売上',yen(v.day*v.days),1],['週あたり（÷4.3）',yen(v.day*v.days/4.3)]],fm:'月間売上 ＝ 1日の売上 × 稼働日数'})},
+{id:'annual',c:'sales',n:'年間売上計算',d:'月の売上から年間売上を計算',i:[['mon','月間売上','円',396000],['m','稼働月数','か月',12]],f:v=>v.m>12?{err:'稼働月数は12以下で入力してください'}:{r:[['年間売上',yen(v.mon*v.m),1],['月平均',yen(v.mon)]],fm:'年間売上 ＝ 月間売上 × 稼働月数'}},
+{id:'takehome',c:'sales',n:'手取り利益シミュレーター',d:'売上・経費・税等の概算率から手取りを試算',i:[['sales','月間売上','円',400000],['exp','月間経費','円',110000],['rate','税・社会保険料の概算率','%',20]],f:v=>{if(v.rate>100)return{err:'概算率は100%以下で入力してください'};const p=v.sales-v.exp,t=Math.max(0,p)*v.rate/100;return{r:[['手取り（月・概算）',yen(p-t),1],['税引前利益',yen(p)],['税・保険料（概算）',yen(t)],['手取り（年・概算）',yen((p-t)*12)]],b:[['売上',v.sales],['経費',v.exp],['税等',t],['手取り',Math.max(0,p-t)]],fm:'手取り ＝ (売上 − 経費) − (売上 − 経費) × 概算率',note:'概算率は自分の状況に合わせて入力する仮の値です。実際の税額・保険料は所得や控除、自治体で異なります。'}}},
+{id:'hourly',c:'sales',n:'時給換算',d:'1日の売上・経費・稼働時間から実質時給',i:[['sales','1日の売上','円',18000],['exp','1日の経費（燃料等）','円',2500],['h','稼働時間（休憩除く）','時間',9]],f:v=>v.h<=0?{err:'稼働時間は0より大きい値を入力してください'}:{r:[['実質時給',yen((v.sales-v.exp)/v.h),1],['売上ベース時給',yen(v.sales/v.h)]],fm:'実質時給 ＝ (1日の売上 − 1日の経費) ÷ 稼働時間'}},
+{id:'dailywage',c:'sales',n:'日当換算',d:'月の利益を稼働日あたりに換算',i:[['p','月間利益（経費差引後）','円',290000],['days','月間稼働日数','日',22]],f:v=>v.days<=0?{err:'稼働日数は1以上で入力してください'}:{r:[['日当',yen(v.p/v.days),1]],fm:'日当 ＝ 月間利益 ÷ 稼働日数'}},
+{id:'unit',c:'sales',n:'配達単価計算',d:'売上と個数から1個あたりの単価・実質単価',i:[['sales','1日の売上','円',18000],['cnt','配達個数','個',120],['exp','1日の経費','円',2500]],f:v=>v.cnt<=0?{err:'配達個数は1以上で入力してください'}:{r:[['1個あたり単価',yen(v.sales/v.cnt),1],['経費差引後の実質単価',yen((v.sales-v.exp)/v.cnt)]],fm:'単価 ＝ 売上 ÷ 個数　／　実質単価 ＝ (売上 − 経費) ÷ 個数'}},
+{id:'breakeven',c:'sales',n:'損益分岐点計算',d:'固定費を回収するのに必要な月の配達個数',i:[['fixed','月の固定費','円',80000],['unit','1個あたり単価','円',150],['var','1個あたり変動費（燃料等）','円',20]],f:v=>{const m=v.unit-v.var;if(m<=0)return{err:'単価が変動費以下のため、損益分岐点がありません'};const q=Math.ceil(v.fixed/m);return{r:[['損益分岐点（月）',num(q,0)+'個',1],['損益分岐売上',yen(q*v.unit)],['1個あたり利益',yen(m)]],fm:'損益分岐個数 ＝ 固定費 ÷ (単価 − 1個あたり変動費)'}}},
+{id:'target',c:'sales',n:'売上目標達成シミュレーター',d:'目標売上に対する見込みと不足額',i:[['goal','目標月間売上','円',450000],['day','現在の1日売上','円',18000],['days','予定稼働日数','日',22]],f:v=>{const e=v.day*v.days,g=v.goal-e;return{r:[['見込み月間売上',yen(e),1],[g>0?'目標まで不足':'目標を上回る額',yen(Math.abs(g))],['必要な1日売上',v.days>0?yen(v.goal/v.days):'—'],['達成率',v.goal>0?pct(e/v.goal):'—']],b:[['目標',v.goal],['見込み',e]],fm:'見込み ＝ 1日売上 × 稼働日数　／　必要日売上 ＝ 目標 ÷ 稼働日数'}}},
+{id:'needdays',c:'sales',n:'必要稼働日数計算',d:'目標利益に必要な稼働日数',i:[['goal','目標月間利益','円',300000],['day','1日の売上','円',18000],['dv','1日の変動費（燃料等）','円',2500],['fixed','月の固定費','円',80000]],f:v=>{const m=v.day-v.dv;if(m<=0)return{err:'1日の売上が変動費以下です'};const d=Math.ceil((v.goal+v.fixed)/m);return{r:[['必要稼働日数',d+'日',1],['1日あたり利益',yen(m)],['判定',d>31?'1か月では達成困難':d>26?'休日が少なくなります':'現実的な範囲']],fm:'必要日数 ＝ (目標利益 ＋ 固定費) ÷ (1日売上 − 1日変動費)　※切り上げ'}}},
+{id:'fuel',c:'car',n:'ガソリン代計算',d:'走行距離・燃費・単価から燃料費',i:[['km','走行距離','km',2200],['eff','燃費','km/L',14],['price','ガソリン単価','円/L',170]],f:v=>{if(v.eff<=0)return{err:'燃費は0より大きい値を入力してください'};const l=v.km/v.eff;return{r:[['ガソリン代',yen(l*v.price),1],['給油量',num(l)+'L'],['1kmあたり',yen(v.price/v.eff)]],fm:'ガソリン代 ＝ 走行距離 ÷ 燃費 × 単価',note:'ガソリン単価は入力例です。実際の価格はお住まいの地域・時期で異なります。'}}},
+{id:'eff',c:'car',n:'燃費計算',d:'満タン法で燃費を計算',i:[['km','前回給油からの走行距離','km',420],['l','今回の給油量','L',30]],f:v=>v.l<=0?{err:'給油量は0より大きい値を入力してください'}:{r:[['燃費',num(v.km/v.l,2)+'km/L',1],['100kmあたり給油量',num(100/(v.km/v.l),2)+'L']],fm:'燃費 ＝ 走行距離 ÷ 給油量（満タン法）'}},
+{id:'mkm',c:'car',n:'月間走行距離計算',d:'1日の距離と稼働日数から',i:[['d','1日の走行距離','km',100],['days','月間稼働日数','日',22]],f:v=>({r:[['月間走行距離',num(v.d*v.days,0)+'km',1],['年換算',num(v.d*v.days*12,0)+'km']],fm:'月間走行距離 ＝ 1日の距離 × 稼働日数'})},
+{id:'ykm',c:'car',n:'年間走行距離計算',d:'月の距離から年間を計算',i:[['m','月間走行距離','km',2200],['mo','稼働月数','か月',12]],f:v=>v.mo>12?{err:'稼働月数は12以下で入力してください'}:{r:[['年間走行距離',num(v.m*v.mo,0)+'km',1],['5年間',num(v.m*v.mo*5,0)+'km']],fm:'年間走行距離 ＝ 月間距離 × 稼働月数'}},
+{id:'upkeep',c:'car',n:'車両維持費計算',d:'ローン・保険・税・車検などの月額・年額',i:[['loan','ローン・リース（月額）','円',25000],['ins','任意保険（年額）','円',120000],['tax','自動車税等（年額）','円',10000],['shaken','車検費用（2年分）','円',80000],['park','駐車場（月額）','円',8000],['fuel','燃料費（月額）','円',27000],['mt','メンテナンス（年額）','円',40000]],f:v=>{const m=v.loan+v.ins/12+v.tax/12+v.shaken/24+v.park+v.fuel+v.mt/12;return{r:[['維持費（月額）',yen(m),1],['維持費（年額）',yen(m*12)],['燃料以外（月額）',yen(m-v.fuel)]],b:[['ローン等',v.loan],['保険',v.ins/12],['税',v.tax/12],['車検',v.shaken/24],['駐車場',v.park],['燃料',v.fuel],['整備',v.mt/12]],fm:'月額 ＝ ローン ＋ 保険÷12 ＋ 税÷12 ＋ 車検÷24 ＋ 駐車場 ＋ 燃料 ＋ 整備÷12',note:'入力例は架空の値です。ご自身の契約内容に置き換えてください。'}}},
+{id:'buylease',c:'car',n:'車両購入・リース比較',d:'購入とリースの総支払額を比較',i:[['price','購入価格（総額）','円',1500000],['years','使用年数','年',5],['resale','売却見込額','円',300000],['keep','購入時の年間維持費（税・保険・車検等）','円',180000],['lease','リース月額（税・車検込み）','円',38000],['lkeep','リース時の年間別途費用（保険等）','円',120000]],f:v=>{if(v.years<=0)return{err:'使用年数は1以上で入力してください'};const b=v.price-v.resale+v.keep*v.years,l=v.lease*12*v.years+v.lkeep*v.years;return{r:[['購入の総負担',yen(b)],['リースの総負担',yen(l)],['差額',yen(Math.abs(b-l))+(b<l?'（購入が有利）':'（リースが有利）'),1]],b:[['購入',b],['リース',l]],fm:'購入 ＝ 価格 − 売却額 ＋ 年間維持費 × 年数　／　リース ＝ 月額 × 12 × 年数 ＋ 別途費用 × 年数',note:'金利・中途解約・走行距離制限などは含みません。契約前に条件を必ず確認してください。'}}},
+{id:'gasvar',c:'car',n:'ガソリン価格変動シミュレーター',d:'単価が上下したときの月の燃料費',i:[['km','月間走行距離','km',2200],['eff','燃費','km/L',14],['price','現在の単価','円/L',170],['step','変動幅','円/L',10]],f:v=>{if(v.eff<=0)return{err:'燃費は0より大きい値を入力してください'};const l=v.km/v.eff,b=[-2,-1,0,1,2].map(k=>[`${v.price+k*v.step}円/L`,l*Math.max(0,v.price+k*v.step)]);return{r:[['現在の月燃料費',yen(l*v.price),1],[`+${v.step}円時の増加（月）`,yen(l*v.step)],[`+${v.step}円時の増加（年）`,yen(l*v.step*12)]],b,fm:'月燃料費 ＝ 月間距離 ÷ 燃費 × 単価'}}},
+{id:'replace',c:'car',n:'車両買い替え費用比較',d:'今の車を乗り続ける場合と買い替えを比較',i:[['years','比較期間','年',3],['km','年間走行距離','km',26000],['price','ガソリン単価','円/L',170],['oldEff','現在の車の燃費','km/L',11],['oldFix','現在の車の年間修理費見込み','円',150000],['newCost','買い替え費用（下取り差引後）','円',1200000],['newEff','新しい車の燃費','km/L',16],['newFix','新しい車の年間修理費見込み','円',30000]],f:v=>{if(v.oldEff<=0||v.newEff<=0)return{err:'燃費は0より大きい値を入力してください'};const a=(v.km/v.oldEff*v.price+v.oldFix)*v.years,b=v.newCost+(v.km/v.newEff*v.price+v.newFix)*v.years;return{r:[['乗り続ける場合',yen(a)],['買い替える場合',yen(b)],['差額',yen(Math.abs(a-b))+(a<b?'（継続が有利）':'（買い替えが有利）'),1]],b:[['継続',a],['買い替え',b]],fm:'継続 ＝ (燃料費 ＋ 修理費) × 年数　／　買い替え ＝ 買い替え費用 ＋ (燃料費 ＋ 修理費) × 年数'}}},
+{id:'mainte',c:'car',n:'メンテナンス費用計算',d:'オイル・タイヤなど距離ベースの整備費',i:[['km','年間走行距離','km',26000],['oil','オイル交換1回の費用','円',4000],['oilKm','オイル交換間隔','km',5000],['tire','タイヤ4本交換費用','円',40000],['tireKm','タイヤ交換目安距離','km',30000],['etc','その他整備（年額）','円',20000]],f:v=>{if(v.oilKm<=0||v.tireKm<=0)return{err:'交換間隔は0より大きい値を入力してください'};const o=v.km/v.oilKm*v.oil,t=v.km/v.tireKm*v.tire,s=o+t+v.etc;return{r:[['年間メンテ費',yen(s),1],['月あたり',yen(s/12)],['オイル交換回数',num(v.km/v.oilKm)+'回/年']],b:[['オイル',o],['タイヤ',t],['その他',v.etc]],fm:'年額 ＝ 距離÷オイル間隔×費用 ＋ 距離÷タイヤ目安×費用 ＋ その他',note:'交換間隔は車種・使用状況で異なります。取扱説明書や整備工場の案内に従ってください。'}}},
+{id:'perkm',c:'car',n:'1kmあたりの走行コスト計算',d:'車両費と燃料費を距離で割る',i:[['car','月の車両費（燃料以外）','円',60000],['fuel','月の燃料費','円',27000],['km','月間走行距離','km',2200]],f:v=>v.km<=0?{err:'走行距離は0より大きい値を入力してください'}:{r:[['1kmあたりコスト',num((v.car+v.fuel)/v.km,1)+'円',1],['うち燃料',num(v.fuel/v.km,1)+'円'],['うち車両費',num(v.car/v.km,1)+'円']],fm:'1kmコスト ＝ (車両費 ＋ 燃料費) ÷ 走行距離'}},
+{id:'mexp',c:'biz',n:'月間経費計算',d:'科目ごとに月の経費を合計',i:[['car','車両費','円',25000],['fuel','燃料費','円',27000],['tel','通信費','円',5000],['ins','保険料','円',10000],['park','駐車場代','円',8000],['sup','消耗品費','円',4000],['etc','その他','円',5000]],f:v=>{const s=Object.values(v).reduce((a,b)=>a+b,0);return{r:[['月間経費',yen(s),1],['年換算',yen(s*12)]],b:[['車両費',v.car],['燃料費',v.fuel],['通信費',v.tel],['保険料',v.ins],['駐車場',v.park],['消耗品',v.sup],['その他',v.etc]],fm:'月間経費 ＝ 各科目の合計'}}},
+{id:'yexp',c:'biz',n:'年間経費計算',d:'毎月の経費と年1回の支出を合算',i:[['m','毎月の経費','円',84000],['once','年1回などの支出合計（車検積立・税等）','円',90000]],f:v=>({r:[['年間経費',yen(v.m*12+v.once),1],['月平均',yen((v.m*12+v.once)/12)]],fm:'年間経費 ＝ 毎月の経費 × 12 ＋ 年1回の支出'})},
+{id:'startup',c:'biz',n:'開業資金シミュレーター',d:'開業時に必要な資金の目安を積み上げ',i:[['car','車両の初期費用（頭金・購入費）','円',300000],['ins','任意保険の初回支払','円',30000],['gear','装備・用品','円',40000],['proc','登録などの諸費用（自分で確認した額）','円',10000],['life','毎月の生活費','円',180000],['months','生活費の備え','か月',3]],f:v=>{const s=v.car+v.ins+v.gear+v.proc+v.life*v.months;return{r:[['開業資金の目安',yen(s),1],['うち生活費の備え',yen(v.life*v.months)]],b:[['車両',v.car],['保険',v.ins],['装備',v.gear],['諸費用',v.proc],['生活費備え',v.life*v.months]],fm:'合計 ＝ 車両 ＋ 保険 ＋ 装備 ＋ 諸費用 ＋ 生活費 × 備え月数',note:'届出・登録の手続きや費用は管轄の運輸支局等の公式案内で確認してください。'}}},
+{id:'fixvar',c:'biz',n:'固定費・変動費比較',d:'経費の構造をチェック',i:[['fix','固定費（月額：ローン・保険・駐車場など）','円',50000],['var','変動費（月額：燃料・高速など）','円',34000]],f:v=>{const s=v.fix+v.var;if(s<=0)return{err:'どちらかに金額を入力してください'};return{r:[['固定費の割合',pct(v.fix/s),1],['変動費の割合',pct(v.var/s)],['合計',yen(s)]],b:[['固定費',v.fix],['変動費',v.var]],fm:'固定費割合 ＝ 固定費 ÷ (固定費 ＋ 変動費)',note:'固定費の割合が高いと、稼働が少ない月に赤字になりやすくなります。'}}},
+{id:'tax',c:'biz',n:'税金の概算シミュレーター',d:'所得税（復興特別所得税含む）と住民税の概算',i:[['sales','年間売上','円',4800000],['exp','年間経費','円',1300000],['blue','青色申告特別控除額（該当しない場合0）','円',650000],['ded','所得控除の合計（基礎控除・社会保険料控除など）','円',1000000]],f:v=>{const inc=Math.max(0,v.sales-v.exp-v.blue);const ti=Math.floor(Math.max(0,inc-v.ded)/1000)*1000;const b=TAXT.find(t=>ti<=t[0]);const it=Math.max(0,ti*b[1]-b[2]);const rt=Math.floor(it*0.021);const res=ti*0.1;return{r:[['所得税＋復興税（概算）',yen(it+rt),1],['住民税（所得割・概算）',yen(res)],['課税所得（概算）',yen(ti)],['適用税率',(b[1]*100)+'%']],b:[['所得税',it],['復興税',rt],['住民税',res]],fm:'事業所得 ＝ 売上 − 経費 − 青色申告特別控除／課税所得 ＝ 事業所得 − 所得控除（千円未満切捨て）／所得税 ＝ 課税所得 × 税率 − 控除額（速算表）／復興特別所得税 ＝ 所得税 × 2.1%／住民税 ≒ 課税所得 × 10%',note:'あくまで概算です。住民税は均等割・調整控除を含まず、所得控除額は住民税と所得税で異なります。個人事業税・国民健康保険料・国民年金は含みません。税率は国税庁の所得税の速算表に基づきます。正確な税額は税務署・税理士にご確認ください。'}}},
+{id:'saving',c:'biz',n:'貯金目標シミュレーター',d:'目標額までの期間を計算',i:[['goal','目標額','円',1000000],['now','現在の貯金','円',200000],['m','毎月の積立額','円',40000]],f:v=>{const r=v.goal-v.now;if(r<=0)return{r:[['判定','すでに達成しています',1]],fm:'残り ＝ 目標 − 現在'};if(v.m<=0)return{err:'毎月の積立額を入力してください'};const n=Math.ceil(r/v.m);return{r:[['達成まで',n+'か月',1],['約',num(n/12,1)+'年'],['残り',yen(r)]],fm:'期間 ＝ (目標 − 現在) ÷ 毎月の積立額（切り上げ）'}}},
+{id:'lifebiz',c:'biz',n:'生活費・事業費比較',d:'売上から事業費と生活費を引いた残り',i:[['sales','月間売上','円',400000],['biz','月の事業費','円',110000],['life','月の生活費','円',200000]],f:v=>{const r=v.sales-v.biz-v.life;return{r:[[r>=0?'毎月の余剰':'毎月の不足',yen(Math.abs(r)),1],['事業費率',v.sales>0?pct(v.biz/v.sales):'—'],['生活費率',v.sales>0?pct(v.life/v.sales):'—']],b:[['事業費',v.biz],['生活費',v.life],['残り',Math.max(0,r)]],fm:'残り ＝ 売上 − 事業費 − 生活費'}}},
+{id:'downtime',c:'biz',n:'休業時の必要資金計算',d:'ケガ・故障などで休んだ場合の備え',i:[['m','休業する期間','か月',2],['life','月の生活費','円',200000],['fix','休業中もかかる事業固定費（月）','円',50000],['other','休業中の収入（給付など見込み）','円',0]],f:v=>{const s=(v.life+v.fix)*v.m-v.other;return{r:[['必要な備え',yen(Math.max(0,s)),1],['1か月あたり',yen(v.life+v.fix)]],fm:'必要資金 ＝ (生活費 ＋ 固定費) × 期間 − 休業中の収入'}}},
+{id:'daysp',c:'biz',n:'稼働日数別利益比較',d:'月の稼働日数ごとの利益',i:[['day','1日の売上','円',18000],['dv','1日の変動費','円',2500],['fix','月の固定費','円',60000]],f:v=>{const b=[16,18,20,22,24,26].map(d=>[d+'日',d*(v.day-v.dv)-v.fix]);return{r:[['22日稼働の利益',yen(22*(v.day-v.dv)-v.fix),1],['1日増やすと',yen(v.day-v.dv)]],b,fm:'利益 ＝ 稼働日数 × (1日売上 − 1日変動費) − 固定費'}}},
+{id:'yearpl',c:'biz',n:'年間収支シミュレーター',d:'繁忙期を考慮した1年の収支',i:[['sales','通常月の売上','円',380000],['exp','通常月の経費','円',100000],['busy','繁忙期の売上上乗せ','%',20],['bm','繁忙期の月数','か月',2],['busyExp','繁忙期の経費上乗せ','%',10]],f:v=>{if(v.bm>12)return{err:'繁忙期の月数は12以下で入力してください'};const s=v.sales*(12-v.bm)+v.sales*(1+v.busy/100)*v.bm,e=v.exp*(12-v.bm)+v.exp*(1+v.busyExp/100)*v.bm;return{r:[['年間利益',yen(s-e),1],['年間売上',yen(s)],['年間経費',yen(e)],['利益率',s>0?pct((s-e)/s):'—']],b:[['売上',s],['経費',e],['利益',Math.max(0,s-e)]],fm:'年間売上 ＝ 通常月売上 × 通常月数 ＋ 通常月売上 × (1＋上乗せ%) × 繁忙月数（経費も同様）'}}}
+];
+const TM=Object.fromEntries(T.map(t=>[t.id,t]));
+const POP=['fuel','upkeep','takehome','hourly','tax','breakeven'];
+
+// ===== 配達用品（すべて架空のサンプルデータ） =====
+// [id, 名前, 季節, 基準価格, 使用目的, サイズ, 重量]
+const PC=[['holder','スマートフォンホルダー','通年',2500,'ナビ画面を視線の近くに固定','幅7〜9cmのスマホ対応','約150g'],['battery','モバイルバッテリー','通年',3500,'長時間稼働中のスマホ充電','手のひらサイズ','約200g'],['charger','車載充電器','通年',2000,'走行中の充電','シガーソケット型','約40g'],['dashcam','ドライブレコーダー','通年',12000,'走行映像の記録','ミラー裏設置型','約100g'],['navi','カーナビ','通年',18000,'スマホに頼らないルート案内','7インチ','約350g'],['shoes','作業靴','通年',6000,'乗り降りと歩行の負担軽減','22.5〜29cm','片足約400g'],['wear','作業服','通年',5000,'動きやすく汚れに強い服装','S〜3L','約500g'],['gloves','手袋','通年',800,'荷物の滑り止め・手の保護','S〜L','約50g'],['rain','雨具','雨',5500,'雨天時の濡れ対策','上下セット','約600g'],['fanwear','空調服','夏',12000,'夏場の体温上昇対策','M〜3L（ファン付）','約900g'],['warm','防寒着','冬',8000,'冬場の保温','M〜3L','約800g'],['cool','冷却用品','夏',1500,'首元などの冷却','ネック型','約120g'],['coolbag','保冷バッグ','夏',3000,'飲み物・食事の保冷','約15L','約500g'],['cart','台車','通年',9000,'重い荷物・まとめ運び','折りたたみ式','約7kg'],['storage','荷室収納用品','通年',4000,'荷室の整理と荷崩れ防止','幅40cm前後','約1.5kg'],['clean','車内清掃用品','通年',2500,'車内を清潔に保つ','コードレス','約800g'],['rest','車中休憩用品','通年',4500,'休憩時の仮眠・リラックス','折りたたみ式','約1kg'],['disaster','防災用品','通年',6000,'立ち往生・災害時の備え','バッグ1個分','約2kg'],['carparts','カー用品','通年',3000,'車内の快適性向上','汎用サイズ','約300g'],['sanitary','衛生用品','通年',1500,'手指の清潔・汗対策','携帯サイズ','約200g']];
+const PCM=Object.fromEntries(PC.map(c=>[c[0],c]));
+const PV=[['A','ベーシック',.7,3,['価格が手ごろ','初めてでも導入しやすい'],['耐久性は標準的','機能は最小限']],['B','タフ',1.4,5,['耐久性を重視した作り','長時間・毎日の使用向き'],['価格が高め','やや重い・大きい']]];
+const PRODUCTS=PC.flatMap(c=>PV.map(v=>({id:c[0]+v[0],cat:c[0],name:`サンプル${c[1]}「${v[1]}」`,season:c[2],price:Math.round(c[3]*v[2]/10)*10-20,purpose:c[4],feat:v[0]==='A'?'必要な機能に絞ったシンプルモデル':'素材と構造を強化した長持ちモデル',merit:v[4],demerit:v[5],dur:v[3],size:c[5],weight:c[6],aff:{amazon:'',rakuten:''}})));
+const PM=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+const SEASONS={春:['rain','gloves','clean','holder'],夏:['fanwear','cool','coolbag','rest'],秋:['rain','dashcam','battery','shoes'],冬:['warm','gloves','charger','disaster']};
+const curSeason=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=5?'春':m>=6&&m<=8?'夏':m>=9&&m<=11?'秋':'冬'};
+
+// ===== 軽バンイラスト（オリジナル・架空車両） =====
+function vanSVG(body='#f2f2f2',o={}){
+  const st=o.stripe!==false;
+  return `<svg viewBox="0 0 420 220" role="img" aria-label="オリジナルの軽バンのイラスト" style="width:100%;height:auto;${o.flip?'transform:scaleX(-1)':''}">
+  <ellipse cx="210" cy="198" rx="190" ry="10" fill="#000" opacity=".25"/>
+  <path d="M30 170V70q0-24 24-28l200-8q30 0 52 22l56 52q22 6 26 26v36z" fill="${esc(body)}" stroke="#111" stroke-width="4"/>
+  ${st?'<path d="M30 132h358v14H30z" fill="#ff5a00"/>':''}
+  <path d="M236 52h26q20 0 36 16l40 40H236z" fill="#1d2733" stroke="#111" stroke-width="3"/>
+  <path d="M60 56h160v50H60z" fill="#1d2733" stroke="#111" stroke-width="3"/>
+  ${o.curtain?`<path d="M64 60h70v42H64zM146 60h70v42h-70z" fill="${esc(o.curtainC||'#333')}" opacity=".9"/>`:''}
+  ${o.led?'<path d="M62 58h156v8H62z" fill="#fff6c8"/><path d="M62 66h156v38H62z" fill="#fff3a0" opacity=".25"/>':''}
+  <path d="M226 50v120" stroke="#111" stroke-width="3"/><path d="M246 118h14" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <rect x="386" y="128" width="12" height="16" rx="3" fill="#ffd27a" stroke="#111" stroke-width="2"/>
+  <rect x="24" y="120" width="10" height="20" rx="3" fill="#e0335a" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="4"><circle cx="100" cy="172" r="26" fill="#222"/><circle cx="320" cy="172" r="26" fill="#222"/></g>
+  <circle cx="100" cy="172" r="10" fill="#bbb"/><circle cx="320" cy="172" r="10" fill="#bbb"/>
+  <text x="236" y="166" font-family="Dela Gothic One,sans-serif" font-size="12" fill="#111">KDL LAB</text>
+  </svg>`;
+}
+// ===== ナビゲーション =====
+const MENU=[['home','ホーム','home'],['tools','便利ツール','calc'],['profit','利益診断','chart'],['products','商品比較','bag'],['gear','装備診断','shield'],['van','軽バン工房','van'],['cargo','積載パズル','puzzle'],['biz','経営ゲーム','building'],['ledger','経費管理','wallet'],['articles','知識・記事','book'],['mypage','マイページ','user'],['config','設定','gear']];
+const BOT=[['home','ホーム','home'],['tools','ツール','calc'],['profit','利益診断','chart'],['cargo','パズル','puzzle']];
+function navs(cur){
+  $('#mnav').innerHTML=MENU.map(m=>`<a href="#${m[0]}" class="${cur===m[0]?'on':''}">${m[1]}</a>`).join('');
+  $('#bnav').innerHTML=BOT.map(m=>`<a href="#${m[0]}" class="${cur===m[0]?'on':''}">${ic(m[2])}${m[1]}</a>`).join('')+`<button data-a="menu">${ic('menu')}メニュー</button>`;
+  $('#dpn').innerHTML=`<div class="row" style="justify-content:space-between"><b class="disp">メニュー</b><button class="ib" data-a="close" aria-label="閉じる">${ic('x')}</button></div>`+MENU.map(m=>`<a href="#${m[0]}" data-a="close">${ic(m[2])}${m[1]}</a>`).join('')+`<hr style="border:0;border-top:1px solid var(--line)"><a href="#plans" data-a="close">${ic('star')}料金プラン</a>`+LEGAL_KEYS.map(k=>`<a href="#${k}" data-a="close" class="small">${LEGAL[k][0]}</a>`).join('');
+}
+function crumb(name,mid){return `<nav class="crumb wrap" aria-label="パンくずリスト"><a href="#home">ホーム</a> › ${mid?`<a href="#${mid[0]}">${mid[1]}</a> › `:''}<span>${esc(name)}</span></nav>`}
+const ad=(w='広告枠（掲載予定）')=>premium()?'':`<div class="adslot" aria-label="広告">${w}<br><span class="small">一般公開時に広告を表示予定の位置です（デモでは配信していません）</span></div>`;
+const head=(t,lead,color='var(--or)')=>`<div style="border-left:6px solid ${color};padding-left:12px;margin:18px 0 18px"><h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 6px">${t}</h1>${lead?`<p class="mute" style="margin:0">${lead}</p>`:''}</div>`;
+const sample=()=>`<span class="tag">サンプル（架空）</span>`;
+
+// ===== ホーム（LP） =====
+function toolCard(t){const c=CATS[t.c];const f=S.favs.includes(t.id);return `<a class="card tc" href="#tool-${t.id}" style="--cc:${c[1]}"><span class="ico">${ic(c[2],20)}</span><b>${t.n}</b><span class="small mute">${t.d}</span><span class="tag" style="align-self:flex-start">${c[0]}</span><button class="ib fv" data-a="fav" data-x="${t.id}" aria-label="お気に入り" style="color:${f?'var(--or)':'var(--mute)'}">${ic(f?'star':'star',20)}</button></a>`}
+function prodMini(p){return `<div class="card"><div class="row" style="justify-content:space-between">${sample()}<span class="tag pr">PR</span></div><h3 style="margin:10px 0 4px">${esc(p.name)}</h3><p class="small mute" style="margin:0 0 6px">${esc(p.purpose)}</p><b>${yen(p.price)}</b><span class="u">（架空の参考価格）</span></div>`}
+function vHome(){
+  const s=curSeason();const rec=S.recent.filter(id=>TM[id]).slice(0,6),fav=S.favs.filter(id=>TM[id]);
+  const q=S.toolIn.home||{d:18000,days:22,km:100,eff:14,pr:170};
+  return `<section class="hero"><div class="wrap in">
+  <div><span class="tag or">デモ版 ・ 無料 ・ 登録不要</span>
+  <h1>稼ぐ、節約する、<br><em>学ぶ、楽しむ。</em></h1>
+  <p class="lead">軽貨物ドライバーと個人事業主のための研究所。利益の計算から装備えらび、積み込みパズル、配送会社の経営ゲームまで、スマホひとつで。</p>
+  <div class="row" style="margin-top:16px"><a class="btn p" href="#profit">${ic('chart',20)}利益を診断する</a><a class="btn" style="border-color:#fff;color:#fff" href="#tools">便利ツールを見る</a></div>
+  <p class="small" style="color:#999;margin-top:12px">データはこの端末のブラウザ内にだけ保存されます。</p></div>
+  <div class="vanart">${vanSVG('#f4f4f4')}</div></div><div class="road"></div></section>
+
+  <section class="wrap sec"><h2>この研究所でできること</h2>
+  <div class="pill4">
+   <a href="#tools" style="background:var(--sales)"><b>稼ぐ</b>30種の計算ツールと利益診断で、手取りと時給を見える化</a>
+   <a href="#products" style="background:var(--car)"><b>節約する</b>燃料費・維持費を試算し、配達用品を比較</a>
+   <a href="#articles" style="background:var(--biz)"><b>学ぶ</b>開業・経費・安全対策の公的情報へ案内</a>
+   <a href="#cargo" style="background:var(--fun)"><b>楽しむ</b>積載パズル全100ステージと経営ゲーム</a>
+  </div></section>
+
+  <section class="wrap"><div class="card" style="border:2px solid var(--or)"><h2 style="margin-bottom:4px">かんたん利益シミュレーター</h2><p class="small mute">入力例の数値を自分の数字に変えると、すぐに計算されます。</p>
+  <div class="two"><form id="qsim" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))">
+   ${[['d','1日の売上','円'],['days','月の稼働日数','日'],['km','1日の走行距離','km'],['eff','燃費','km/L'],['pr','ガソリン単価','円/L']].map(x=>`<label class="f"><span>${x[1]} <span class="u">${x[2]}</span></span><input type="number" inputmode="decimal" min="0" name="${x[0]}" value="${esc(q[x[0]])}"></label>`).join('')}
+  </form><div id="qres"></div></div>
+  <a class="btn k" href="#profit" style="margin-top:10px">経費まで含めて詳しく診断する →</a></div></section>
+
+  <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>人気の便利ツール</h2><a href="#tools" class="small">すべて見る（30種）→</a></div>
+  <div class="grid">${POP.map(id=>toolCard(TM[id])).join('')}</div>
+  ${rec.length?`<h3 style="margin-top:24px">最近使用したツール</h3><div class="chips">${rec.map(id=>`<a class="chip" href="#tool-${id}" style="display:inline-flex;align-items:center;text-decoration:none">${TM[id].n}</a>`).join('')}</div>`:''}
+  <h3 style="margin-top:18px">お気に入り</h3>${fav.length?`<div class="chips">${fav.map(id=>`<a class="chip" href="#tool-${id}" style="display:inline-flex;align-items:center;text-decoration:none">★ ${TM[id].n}</a>`).join('')}</div>`:'<p class="small mute">ツールの★を押すと、ここに表示されます。</p>'}
+  </section>
+
+  <section style="background:#111;color:#fff" class="sec"><div class="wrap two" style="align-items:center">
+   <div><span class="tag or">目玉機能</span><h2 style="margin-top:10px">軽バンカスタマイズ工房</h2><p style="color:#ccc">車体カラー、収納棚、LED、冷蔵庫、休憩マット……。架空の軽バンを自分好みに仕立てて、装備の合計費用まで確認できます。</p><a class="btn p" href="#van">工房に入る</a></div>
+   <div>${vanSVG('#ff5a00',{stripe:false,led:true})}</div></div></section>
+
+  <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>おすすめ配達用品</h2><a href="#products" class="small">商品比較へ →</a></div>
+  <p class="small mute">デモ版のため、すべて架空のサンプル商品です。</p>
+  <div class="grid">${['holderA','batteryB','dashcamA','cartB'].map(id=>prodMini(PM[id])).join('')}</div>
+  <h3 style="margin-top:26px">季節別おすすめ装備</h3>
+  <div class="chips" id="seasonTabs">${Object.keys(SEASONS).map(k=>`<button class="chip ${k===s?'on':''}" data-a="season" data-x="${k}">${k}</button>`).join('')}</div>
+  <div class="grid" id="seasonBox" style="margin-top:8px">${seasonCards(s)}</div>
+  ${ad()}</section>
+
+  <section class="wrap"><h2>無料ゲーム</h2><div class="grid">
+   <a class="card tc" href="#cargo" style="--cc:var(--fun)"><span class="ico">${ic('puzzle',20)}</span><b>荷室積載パズル</b><span class="small mute">初級〜超上級の全100ステージ。制限時間内に荷室をぴったり埋めよう。デイリーチャレンジあり。</span></a>
+   <a class="card tc" href="#biz" style="--cc:var(--fun)"><span class="ico">${ic('building',20)}</span><b>配送会社経営ゲーム</b><span class="small mute">資金100万円・軽バン1台から、全国展開と資産1億円を目指す経営シミュレーション。</span></a>
+   <a class="card tc" href="#gear" style="--cc:var(--gear)"><span class="ico">${ic('shield',20)}</span><b>配達装備診断</b><span class="small mute">季節・天候・予算・悩みから、必要な装備と優先順位を提案。</span></a>
+  </div></section>
+
+  <section class="wrap sec two">
+   <div><h2>人気記事</h2><div class="card">${ARTS.slice(0,5).map(a=>`<p style="margin:6px 0"><a href="#articles">${a[0]}</a> <span class="tag">準備中</span></p>`).join('')}</div></div>
+   <div><h2>新着コンテンツ</h2><div class="card">${NEWS.map(n=>`<p style="margin:6px 0"><span class="tag">${n[0]}</span> ${n[1]}</p>`).join('')}</div></div>
+  </section>`;
+}
+const NEWS=[['NEW','積載パズル 全100ステージ＋デイリーチャレンジ公開'],['NEW','配送会社経営ゲーム公開'],['NEW','軽バンカスタマイズ工房（2D版）公開'],['更新','計算ツールを30種に拡充'],['更新','経費管理にCSV出力を追加']];
+function seasonCards(s){return SEASONS[s].map(id=>{const c=PCM[id];return `<button class="card tc" data-a="gocat" data-x="${id}" style="--cc:var(--gear);text-align:left;cursor:pointer"><b>${c[1]}</b><span class="small mute">${c[4]}</span></button>`}).join('')}
+function afterHome(){
+  const f=$('#qsim');const run=()=>{const v={};let bad=false;for(const el of f.elements){const n=+el.value;if(el.value===''||!fin(n)||n<0)bad=true;v[el.name]=n}
+    if(bad||v.eff<=0){$('#qres').innerHTML='<p class="err">0以上の数値を入力してください（燃費は0より大きい値）。</p>';return}
+    S.toolIn.home=v;save();const sales=v.d*v.days,fuel=v.km*v.days/v.eff*v.pr;
+    $('#qres').innerHTML=`<div class="res"><div class="rc hi"><div class="l">月間売上</div><div class="v">${yen(sales)}</div></div><div class="rc"><div class="l">月のガソリン代</div><div class="v">${yen(fuel)}</div></div><div class="rc"><div class="l">燃料差引後</div><div class="v">${yen(sales-fuel)}</div></div><div class="rc"><div class="l">年間売上予測</div><div class="v">${yen(sales*12)}</div></div></div><p class="small mute">燃料費以外の経費は含みません。</p>`};
+  f.addEventListener('input',run);run();
+}
+
+// ===== 便利ツール =====
+let toolCat='all',toolQ='';
+function vTools(){return crumb('便利ツール')+`<div class="wrap">${head('便利ツール','売上・車両・個人事業主の計算ツール30種。計算式と前提条件を表示します。')}
+ <input type="search" id="tq" placeholder="ツールを検索（例：ガソリン）" value="${esc(toolQ)}" aria-label="ツール検索" style="margin-bottom:10px">
+ <div class="chips">${[['all','すべて'],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(c=>`<button class="chip ${toolCat===c[0]?'on':''}" data-a="tcat" data-x="${c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="grid" id="tlist" style="margin-top:12px"></div>${ad()}</div>`}
+function drawTools(){const q=toolQ.trim();const l=T.filter(t=>(toolCat==='all'||t.c===toolCat)&&(!q||(t.n+t.d).includes(q)));$('#tlist').innerHTML=l.length?l.map(toolCard).join(''):'<p class="mute">該当するツールがありません。</p>'}
+function afterTools(){drawTools();$('#tq').addEventListener('input',e=>{toolQ=e.target.value;drawTools()})}
+
+function bars(b,fmt=yen){const mx=Math.max(1,...b.map(x=>Math.abs(x[1])));return `<div class="bars">${b.map(x=>`<div class="br"><span>${esc(x[0])}</span><div style="background:var(--soft);border-radius:6px"><div class="bar" style="width:${(Math.abs(x[1])/mx*100).toFixed(1)}%;${x[1]<0?'background:#e0335a':''}"></div></div><span>${fmt(x[1])}</span></div>`).join('')}</div>`}
+let toolBumped=false;
+function vTool(id){const t=TM[id];if(!t)return vTools();const c=CATS[t.c];const saved=S.toolIn[id]||{};const f=S.favs.includes(id);
+ return crumb(t.n,['tools','便利ツール'])+`<div class="wrap">${head(t.n,t.d,c[1])}
+ <div class="row" style="margin-bottom:12px"><span class="tag">${c[0]}</span><button class="btn s" data-a="fav" data-x="${id}">${f?'★ お気に入り登録済み':'☆ お気に入りに追加'}</button></div>
+ <div class="two"><form class="card" id="tf" novalidate><h3>入力</h3>
+ ${t.i.map(x=>`<label class="f"><span>${x[1]} <span class="u">（${x[2]}）</span></span><input type="number" inputmode="decimal" min="0" step="any" name="${x[0]}" value="${esc(saved[x[0]]??x[3])}"><span class="err" data-e="${x[0]}"></span></label>`).join('')}
+ <button type="button" class="btn s" data-a="treset" data-x="${id}">入力例に戻す</button></form>
+ <div class="card"><h3>計算結果</h3><div id="tr"></div></div></div>
+ ${ad()}<h3>関連ツール</h3><div class="grid">${T.filter(x=>x.c===t.c&&x.id!==id).slice(0,3).map(toolCard).join('')}</div></div>`}
+function afterTool(id){const t=TM[id];if(!t)return afterTools();recent(id);toolBumped=false;const f=$('#tf');
+ const run=()=>{const v={};let bad=false;for(const x of t.i){const el=f.elements[x[0]];const n=+el.value;const e=$(`[data-e="${x[0]}"]`,f);
+   if(el.value===''||!fin(n)){e.textContent='数値を入力してください';bad=true}else if(n<0){e.textContent='0以上の値を入力してください';bad=true}else if(n>1e10){e.textContent='値が大きすぎます';bad=true}else e.textContent='';v[x[0]]=n}
+  if(bad){$('#tr').innerHTML='<p class="err">入力内容を確認してください。</p>';return}
+  S.toolIn[id]=v;save();const r=t.f(v);
+  if(r.err){$('#tr').innerHTML=`<p class="err">${esc(r.err)}</p>`;return}
+  $('#tr').innerHTML=`<div class="res">${r.r.map(x=>`<div class="rc ${x[2]?'hi':''}"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>${r.b?'<div style="margin-top:14px">'+bars(r.b)+'</div>':''}<div class="fm"><b>計算式</b><br>${r.fm}</div><p class="small mute">入力単位：${t.i.map(x=>x[1]+'＝'+x[2]).join('、')}</p>${r.note?`<div class="note">${r.note}</div>`:''}<div class="note">計算結果は入力値に基づく概算・目安です。</div>`;
+  if(!toolBumped){toolBumped=true;bump('tool')}};
+ f.addEventListener('input',run);run();}
+
+// ===== 利益診断 =====
+const PF=[['day','1日の売上','円',18000],['days','月間稼働日数','日',22],['hours','1日の稼働時間','時間',9],['km','1日の走行距離','km',100],['price','ガソリン単価','円/L',170],['eff','燃費','km/L',14],['car','車両費（月：ローン・リース等）','円',25000],['ins','保険料（月）','円',10000],['park','駐車場代（月）','円',8000],['hw','高速道路料金（月）','円',6000],['tel','通信費（月）','円',6000],['sup','消耗品費（月）','円',4000],['etc','その他経費（月）','円',5000],['goal','目標月間利益','円',300000]];
+function vProfit(){const s=S.profit||{};return crumb('利益診断')+`<div class="wrap">${head('利益診断','売上と経費を入力すると、手取りの目安・実質時給・経費構造を分析し、改善のヒントを表示します。','var(--sales)')}
+ <div class="two"><form class="card" id="pf" novalidate><h3>あなたの数字</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 12px">
+ ${PF.map(x=>`<label class="f"><span>${x[1]} <span class="u">${x[2]}</span></span><input type="number" inputmode="decimal" min="0" step="any" name="${x[0]}" value="${esc(s[x[0]]??x[3])}"></label>`).join('')}</div>
+ <button class="btn p" type="button" data-a="diag" style="width:100%">診断する</button><p class="small mute">入力例はすべて架空の値です。</p></form>
+ <div id="pres" class="card"><p class="mute">数値を入力して「診断する」を押してください。</p></div></div>
+ <div class="note">この診断は入力値をもとにした計算式と条件分岐で生成しています。AIによる分析ではありません。税金・社会保険料は含まない「税引前」の数値です。</div></div>`}
+function readPF(){const f=$('#pf');const v={};for(const x of PF){const n=+f.elements[x[0]].value;if(f.elements[x[0]].value===''||!fin(n)||n<0)return null;v[x[0]]=n}return v}
+function diag(q){const v=readPF();if(!v){$('#pres').innerHTML='<p class="err">すべての項目に0以上の数値を入力してください。</p>';return}
+ if(v.eff<=0||v.days<=0||v.hours<=0){$('#pres').innerHTML='<p class="err">燃費・稼働日数・稼働時間は0より大きい値を入力してください。</p>';return}
+ if(v.days>31){$('#pres').innerHTML='<p class="err">月間稼働日数は31日以下で入力してください。</p>';return}
+ S.profit=v;save();if(!q)bump('diag',10);
+ const sales=v.day*v.days,fuel=v.km*v.days/v.eff*v.price,fixed=v.car+v.ins+v.park+v.tel,exp=fuel+fixed+v.hw+v.sup+v.etc,p=sales-exp,hr=p/(v.days*v.hours),er=sales>0?exp/sales:0,gap=p-v.goal;
+ const tips=[];
+ if(p<0)tips.push(['赤字です','経費が売上を上回っています。固定費の見直しか、稼働日数・単価の改善が必要です。']);
+ if(er>.4)tips.push(['経費率が高め',`売上の${pct(er)}が経費です。固定費（${yen(fixed)}/月）と燃料費の内訳を確認しましょう。`]);
+ if(exp>0&&fuel/exp>.35)tips.push(['燃料費の割合が大きい','急発進・アイドリングを控える、タイヤ空気圧の点検、ルートのまとまりを意識すると改善の余地があります。']);
+ if(exp>0&&fixed/exp>.6)tips.push(['固定費が中心','稼働が少ない月に赤字になりやすい構造です。保険・通信・駐車場の契約を見直してみましょう。']);
+ if(v.hw>10000)tips.push(['高速代を確認',`月${yen(v.hw)}。時間短縮効果と比べて、一般道との使い分けを検討しましょう。`]);
+ if(v.tel>8000)tips.push(['通信費を確認','仕事用スマホのプランが使い方に合っているか見直す余地があります。']);
+ if(v.hours>=11)tips.push(['稼働時間が長め','長時間運転は事故リスクが高まります。こまめな休憩と体調管理を優先してください。']);
+ if(gap<0){const dp=v.day-fuel/v.days;tips.push(['目標まであと'+yen(-gap),`1日の売上をあと${yen(-gap/v.days)}増やすか、${dp>0?'稼働日数を約'+Math.ceil(-gap/dp)+'日増やす':'経費を削減する'}必要があります。`])}
+ if(!tips.length)tips.push(['バランス良好','経費率・構造ともに大きな問題は見当たりません。貯金目標や設備投資の計画に進みましょう。']);
+ const sv=[['燃費が10%改善',fuel-fuel/1.1],['ガソリン単価が5円下がる',v.km*v.days/v.eff*5],['通信費を2,000円削減',Math.min(2000,v.tel)],['高速代を30%削減',v.hw*.3],['消耗品・その他を20%削減',(v.sup+v.etc)*.2]];
+ const svT=sv.reduce((a,b)=>a+b[1],0);
+ $('#pres').innerHTML=`<h3>診断結果</h3><div class="res">
+ <div class="rc hi"><div class="l">税引前利益（月）</div><div class="v">${yen(p)}</div></div>
+ <div class="rc"><div class="l">月間売上</div><div class="v">${yen(sales)}</div></div><div class="rc"><div class="l">月間経費</div><div class="v">${yen(exp)}</div></div>
+ <div class="rc"><div class="l">年間利益予測</div><div class="v">${yen(p*12)}</div></div><div class="rc"><div class="l">実質時給</div><div class="v">${yen(hr)}</div></div>
+ <div class="rc"><div class="l">経費率</div><div class="v">${pct(er)}</div></div><div class="rc"><div class="l">固定費割合</div><div class="v">${exp>0?pct(fixed/exp):'—'}</div></div>
+ <div class="rc"><div class="l">燃料費割合</div><div class="v">${exp>0?pct(fuel/exp):'—'}</div></div><div class="rc"><div class="l">目標利益との差</div><div class="v" style="color:${gap<0?'#e0335a':'inherit'}">${gap>=0?'+':''}${yen(gap)}</div></div></div>
+ <h3 style="margin-top:18px">経費の内訳</h3>${bars([['燃料費',fuel],['車両費',v.car],['保険料',v.ins],['駐車場',v.park],['高速代',v.hw],['通信費',v.tel],['消耗品',v.sup],['その他',v.etc]])}
+ <h3 style="margin-top:18px">改善提案</h3>${tips.map(t=>`<div class="note" style="color:var(--ink)"><b>${t[0]}</b><br>${t[1]}</div>`).join('')}
+ <h3 style="margin-top:18px">節約シミュレーション <span class="tag or">480円プラン機能</span></h3>
+ <div class="${premium()?'':'lock'}"><div class="card" style="padding:12px">${bars(sv)}<p style="margin:8px 0 0"><b>すべて実行すると 月${yen(svT)}／年${yen(svT*12)} の改善</b></p></div>${premium()?'':`<div class="cover"><div><b>詳細利益分析は有料プラン機能です</b><br><span class="small">デモ版では無料で体験できます</span><br><button class="btn s p" data-a="plandemo" style="margin-top:8px">デモで体験する</button></div></div>`}</div>`;
+ if(!q)$('#pres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function afterProfit(){if(S.profit)diag(1)}
+
+// ===== 商品比較 =====
+let pf={cat:'',season:'',price:'',q:''};
+function vProducts(){return crumb('商品比較')+`<div class="wrap">${head('配達用品の比較・検索','カテゴリ・季節・価格帯で絞り込み、最大5商品を並べて比較できます。','var(--car)')}
+ <div class="note"><b>デモ版について：</b>掲載商品・価格・特徴はすべて架空のサンプルデータです。実在商品の価格・評価・口コミではありません。商品リンクは一般公開時にアフィリエイトリンクを登録する予定の枠です（<span class="tag pr">PR</span>表記は広告を示します）。</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));margin-bottom:12px">
+  <label class="f"><span>キーワード</span><input type="search" id="pq" value="${esc(pf.q)}" placeholder="例：雨"></label>
+  <label class="f"><span>カテゴリ</span><select id="pcat"><option value="">すべて</option>${PC.map(c=>`<option value="${c[0]}" ${pf.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></label>
+  <label class="f"><span>季節・用途</span><select id="pse"><option value="">すべて</option>${['通年','夏','冬','雨'].map(s=>`<option ${pf.season===s?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="f"><span>価格帯</span><select id="ppr"><option value="">すべて</option><option value="0-3000" ${pf.price==='0-3000'?'selected':''}>3,000円未満</option><option value="3000-10000" ${pf.price==='3000-10000'?'selected':''}>3,000〜10,000円</option><option value="10000-" ${pf.price==='10000-'?'selected':''}>10,000円以上</option></select></label>
+ </div><div class="row" style="justify-content:space-between"><span id="pcount" class="small mute"></span><label class="row small"><input type="checkbox" id="pfavonly" style="width:auto;min-height:0"> お気に入りのみ</label></div>
+ <div class="grid" id="plist" style="margin-top:10px"></div>
+ <div id="cmpBox"></div>${ad('商品紹介ページ広告枠（掲載予定）')}</div>`}
+function prodCard(p){const fav=S.pfav.includes(p.id),on=S.cmp.includes(p.id);return `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row" style="justify-content:space-between">${sample()}<span class="tag pr">PR</span></div>
+ <h3 style="margin:4px 0 0">${esc(p.name)}</h3><div class="small mute">${PCM[p.cat][1]} ・ ${p.season}</div>
+ <div><b class="disp" style="font-size:22px">${yen(p.price)}</b> <span class="u">架空の参考価格</span></div>
+ <div class="small">${esc(p.purpose)}。${esc(p.feat)}。</div>
+ <details class="small"><summary>メリット・デメリット・仕様</summary><p>◎ ${p.merit.join('／')}<br>△ ${p.demerit.join('／')}<br>耐久性：${'★'.repeat(p.dur)}${'☆'.repeat(5-p.dur)}<br>サイズ：${p.size}<br>重量：${p.weight}</p></details>
+ <div class="row" style="margin-top:auto"><button class="btn s" data-a="pfav" data-x="${p.id}" aria-label="お気に入り" style="${fav?'color:var(--or);border-color:var(--or)':''}">${ic('heart',16)}${fav?'登録済':'お気に入り'}</button><button class="btn s ${on?'k':''}" data-a="cmp" data-x="${p.id}">${on?'比較中 ✓':'比較に追加'}</button></div>
+ <div class="row"><button class="btn s" disabled title="一般公開時にリンクを登録">Amazonで見る</button><button class="btn s" disabled title="一般公開時にリンクを登録">楽天市場で見る</button></div><span class="u">リンク未登録（デモ版）</span></div>`}
+function drawProducts(){const fo=$('#pfavonly')?.checked;let l=PRODUCTS.filter(p=>(!pf.cat||p.cat===pf.cat)&&(!pf.season||p.season===pf.season)&&(!fo||S.pfav.includes(p.id))&&(!pf.q||(p.name+p.purpose+p.feat).includes(pf.q.trim())));
+ if(pf.price){const [a,b]=pf.price.split('-').map(Number);l=l.filter(p=>p.price>=a&&(!b||p.price<b))}
+ $('#pcount').textContent=l.length+'件（サンプル）';$('#plist').innerHTML=l.map(prodCard).join('')||'<p class="mute">該当する商品がありません。</p>';drawCmp()}
+function drawCmp(){const b=$('#cmpBox');if(!b)return;const l=S.cmp.map(id=>PM[id]).filter(Boolean);if(!l.length){b.innerHTML='';return}
+ const rows=[['価格帯',p=>yen(p.price)+'（架空）'],['使用目的',p=>p.purpose],['季節',p=>p.season],['特徴',p=>p.feat],['メリット',p=>p.merit.join('、')],['デメリット',p=>p.demerit.join('、')],['耐久性',p=>'★'.repeat(p.dur)],['サイズ',p=>p.size],['重量',p=>p.weight]];
+ b.innerHTML=`<div class="card" style="margin-top:18px;border:2px solid var(--car)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">商品比較（${l.length}/5）</h3><button class="btn s" data-a="cmpclear">比較をクリア</button></div>${l.length<2?'<p class="small mute">もう1商品以上追加すると比較できます。</p>':''}
+ <div class="scroll" style="margin-top:10px"><table style="min-width:${l.length*170+110}px"><thead><tr><th>項目</th>${l.map(p=>`<th>${esc(p.name)}<br><button class="btn s" data-a="cmp" data-x="${p.id}" style="margin-top:4px">外す</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td>${l.map(p=>`<td>${esc(r[1](p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function afterProducts(){const set=()=>{pf={cat:$('#pcat').value,season:$('#pse').value,price:$('#ppr').value,q:$('#pq').value};drawProducts()};['pcat','pse','ppr','pfavonly'].forEach(i=>$('#'+i).addEventListener('change',set));$('#pq').addEventListener('input',set);drawProducts()}
+
+// ===== 配達装備診断 =====
+const TROUBLES=[['hot','暑さがつらい'],['cold','寒さがつらい'],['wet','雨で濡れる'],['batt','スマホの充電切れ'],['leg','足・腰の疲れ'],['mess','荷室が散らかる'],['rest','休憩しにくい'],['acc','事故・トラブルが不安'],['heavy','重い荷物が多い']];
+const BASE={holder:5,battery:4,charger:4,shoes:4,gloves:3,dashcam:3,storage:2,wear:2,sanitary:2,disaster:2,cart:1,clean:1,rest:1,navi:1,carparts:1,rain:1,coolbag:1,cool:0,fanwear:0,warm:0};
+const TMAP={hot:{fanwear:5,cool:5,coolbag:3},cold:{warm:6,gloves:2},wet:{rain:6,shoes:2,clean:1},batt:{battery:5,charger:4},leg:{shoes:5,cart:2,rest:2},mess:{storage:6,carparts:1},rest:{rest:6,coolbag:1},acc:{dashcam:6,disaster:3},heavy:{cart:6,gloves:2}};
+function vGear(){const g=S.gear||{season:curSeason(),temp:20,weather:'晴れ',budget:20000,hours:9,vtype:'軽バン',tr:[],own:[]};
+ return crumb('配達装備診断')+`<div class="wrap">${head('配達装備診断','条件と悩みを選ぶと、必要な装備と優先順位、予算内の組み合わせを提案します。','var(--gear)')}
+ <div class="two"><form class="card" id="gf">
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:0 12px">
+ <label class="f"><span>季節</span><select name="season">${['春','夏','秋','冬'].map(s=>`<option ${g.season===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label class="f"><span>最高気温 <span class="u">℃</span></span><input type="number" name="temp" value="${esc(g.temp)}" step="1"></label>
+ <label class="f"><span>天気</span><select name="weather">${['晴れ','くもり','雨'].map(s=>`<option ${g.weather===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label class="f"><span>予算 <span class="u">円</span></span><input type="number" name="budget" min="0" value="${esc(g.budget)}"></label>
+ <label class="f"><span>稼働時間 <span class="u">時間/日</span></span><input type="number" name="hours" min="0" value="${esc(g.hours)}"></label>
+ <label class="f"><span>車両タイプ</span><select name="vtype">${['軽バン','軽トラック','その他'].map(s=>`<option ${g.vtype===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+ <p class="f" style="font-weight:700;margin:6px 0">困っていること（複数可）</p><div class="row">${TROUBLES.map(t=>`<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" name="tr" value="${t[0]}" ${g.tr.includes(t[0])?'checked':''} style="width:auto;min-height:0">${t[1]}</label>`).join('')}</div>
+ <p class="f" style="font-weight:700;margin:14px 0 6px">すでに持っている装備</p><div class="row">${PC.map(c=>`<label class="chip" style="display:inline-flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" name="own" value="${c[0]}" ${g.own.includes(c[0])?'checked':''} style="width:auto;min-height:0">${c[1]}</label>`).join('')}</div>
+ <button class="btn p" type="button" data-a="gearrun" style="width:100%;margin-top:14px">診断する</button></form>
+ <div class="card" id="gres"><p class="mute">条件を選んで「診断する」を押してください。</p></div></div>
+ <div class="note">診断は条件に応じた点数計算による目安です。金額は架空のサンプル商品の参考価格です。</div></div>`}
+function gearRun(q){const f=$('#gf');const n=k=>+f.elements[k].value;
+ const g={season:f.elements.season.value,temp:n('temp'),weather:f.elements.weather.value,budget:n('budget'),hours:n('hours'),vtype:f.elements.vtype.value,tr:$$('input[name=tr]:checked',f).map(e=>e.value),own:$$('input[name=own]:checked',f).map(e=>e.value)};
+ if(![g.temp,g.budget,g.hours].every(fin)||g.budget<0||g.hours<0||g.hours>24||g.temp<-40||g.temp>50){$('#gres').innerHTML='<p class="err">気温（-40〜50）、予算（0以上）、稼働時間（0〜24）を確認してください。</p>';return}
+ S.gear=g;save();if(!q)bump('gear',10);
+ const sc={...BASE};const add=o=>{for(const k in o)sc[k]=(sc[k]||0)+o[k]};
+ if(g.season==='夏'||g.temp>=28)add({fanwear:5,cool:5,coolbag:3,sanitary:1});if(g.temp>=33)add({fanwear:2,cool:2});
+ if(g.season==='冬'||g.temp<=8)add({warm:6,gloves:2});if(g.weather==='雨'||g.season==='秋'||g.season==='春')add({rain:g.weather==='雨'?6:2,shoes:1});
+ if(g.hours>=10)add({rest:3,battery:2,coolbag:1});if(g.vtype==='軽トラック')add({rain:2,storage:-1});
+ g.tr.forEach(t=>add(TMAP[t]));
+ const list=Object.entries(sc).filter(([k,v])=>v>=3&&!g.own.includes(k)).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,pr:v>=8?'最優先':v>=5?'優先':'あれば便利',a:PM[k+'A'],b:PM[k+'B']}));
+ let rest=g.budget;const inB=[];for(const x of list){if(x.a.price<=rest){inB.push(x);rest-=x.a.price}}
+ const sumA=list.reduce((s,x)=>s+x.a.price,0),sumB=list.reduce((s,x)=>s+x.b.price,0),sumIn=inB.reduce((s,x)=>s+x.a.price,0);
+ const col={最優先:'#e0335a',優先:'var(--or)',あれば便利:'var(--mute)'};
+ $('#gres').innerHTML=`<h3>おすすめ装備（優先順）</h3>${list.length?list.map((x,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><label class="row" style="gap:8px"><input type="checkbox" data-gc="${x.k}" ${S.gearCheck[x.k]?'checked':''} style="width:22px;min-height:22px"><span><b>${i+1}. ${PCM[x.k][1]}</b> <span class="tag" style="background:${col[x.pr]};color:#fff">${x.pr}</span><br><span class="small mute">${PCM[x.k][4]}</span></span></label><button class="btn s" data-a="gocat" data-x="${x.k}">候補を見る</button></div>`).join(''):'<p>必要な装備はそろっています。</p>'}
+ <h3 style="margin-top:16px">予算別の装備構成</h3><div class="res">
+ <div class="rc hi"><div class="l">予算内（${yen(g.budget)}）</div><div class="v">${yen(sumIn)}</div><div class="small">${inB.length}点：${inB.map(x=>PCM[x.k][1]).join('、')||'なし'}</div></div>
+ <div class="rc"><div class="l">ベーシックで全部そろえる</div><div class="v">${yen(sumA)}</div></div><div class="rc"><div class="l">タフモデルで全部そろえる</div><div class="v">${yen(sumB)}</div></div></div>
+ <p class="small mute">チェックを付けると装備チェックリスト（装備コレクション）として保存されます。</p>`;
+ if(!q)$('#gres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function afterGear(){if(S.gear)gearRun(1)}
+
+// ===== 知識・記事 =====
+const ARTS=[['軽貨物ドライバーの始め方','国土交通省','https://www.mlit.go.jp/'],['個人事業主の基礎知識','国税庁','https://www.nta.go.jp/'],['開業時に必要な準備','国税庁','https://www.nta.go.jp/'],['確定申告の基礎知識','国税庁','https://www.nta.go.jp/'],['熱中症対策','環境省 熱中症予防情報サイト','https://www.wbgt.env.go.jp/'],['交通安全','警察庁','https://www.npa.go.jp/'],['雨天時の安全対策','気象庁','https://www.jma.go.jp/'],['休憩・体調管理','厚生労働省','https://www.mhlw.go.jp/'],['車両の選び方','',''],['燃費改善','',''],['車両メンテナンス','',''],['経費管理','',''],['防寒対策','',''],['便利グッズ','',''],['節約方法','','']];
+function vArticles(){return crumb('知識・記事')+`<div class="wrap">${head('知識・記事','軽貨物ドライバーと個人事業主のための基礎知識。','var(--biz)')}
+ <div class="note"><b>記事本文は準備中です。</b>未確認の情報を掲載しない方針のため、デモ版では記事本文を載せていません。公開前に公的機関の情報を確認し、参照元と確認日を明記した記事を追加します（目標30記事）。それまでは下記の公式サイトで最新情報をご確認ください。</div>
+ <div class="grid">${ARTS.map(a=>`<div class="card"><span class="tag">準備中</span><h3 style="margin:8px 0">${a[0]}</h3>${a[2]?`<p class="small" style="margin:0">参照予定：<a href="${a[2]}" target="_blank" rel="noopener">${a[1]}</a></p>`:'<p class="small mute" style="margin:0">関連ツールで先に試算できます</p>'}</div>`).join('')}</div>
+ <h3 style="margin-top:20px">いま使える関連ツール</h3><div class="grid">${['eff','mainte','mexp','tax'].map(id=>toolCard(TM[id])).join('')}</div>${ad('記事内広告枠（掲載予定）')}</div>`}
+
+// ===== マイページ =====
+function vMypage(){const lv=lvOf(S.xp),cur=(lv-1)**2*50,nxt=lv**2*50;const cleared=Object.keys(S.cargo.best).length;
+ const m=(list,sc)=>list.map(x=>{const c=Math.min(x[2],mcount(sc,x[0]));return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${c>=x[2]?'✅':'⬜'} ${x[1]}</span><b>${c}/${x[2]}</b></div><div style="background:var(--soft);border-radius:6px"><div class="bar" style="width:${c/x[2]*100}%"></div></div></div>`}).join('');
+ return crumb('マイページ')+`<div class="wrap">${head('マイページ','訪問記録、レベル、実績、ミッション、コレクション。')}
+ <div class="card" style="background:#111;color:#fff;border:0"><div class="row" style="justify-content:space-between"><div><span class="tag or">${titleOf(lv)}</span><div class="big" style="margin-top:6px">Lv.${lv}</div></div><div style="text-align:right"><div class="small" style="color:#aaa">連続訪問</div><div class="big">${S.visits.streak}日</div><div class="small" style="color:#aaa">累計 ${S.visits.total}日</div></div></div>
+ <div style="background:#333;border-radius:6px;margin-top:10px"><div class="bar" style="width:${(S.xp-cur)/(nxt-cur)*100}%"></div></div><div class="small" style="color:#aaa;margin-top:4px">${S.xp} XP ／ 次のレベルまで ${nxt-S.xp} XP</div></div>
+ <div class="two" style="margin-top:14px"><div class="card"><h3>デイリーミッション</h3>${m(DAILY,'d')}</div><div class="card"><h3>ウィークリーミッション</h3>${m(WEEKLY,'w')}</div></div>
+ <h2 style="margin-top:24px">実績（${S.ach.length}/${ACH.length}）</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))">${ACH.map(a=>{const ok=S.ach.includes(a[0]);return `<div class="card" style="${ok?'border-color:var(--or)':'opacity:.55'}"><div style="color:${ok?'var(--or)':'var(--mute)'}">${ic('trophy')}</div><b>${a[1]}</b><div class="small mute">${a[2]}</div></div>`}).join('')}</div>
+ <h2 style="margin-top:24px">称号</h2><div class="row">${TITLES.map(t=>`<span class="tag ${lv>=t[0]?'or':''}">Lv.${t[0]} ${t[1]}</span>`).join('')}</div>
+ <h2 style="margin-top:24px">記録とコレクション</h2><div class="res">
+ <div class="rc"><div class="l">積載パズル クリア</div><div class="v">${cleared}/100</div></div>
+ <div class="rc"><div class="l">獲得した星</div><div class="v">${Object.values(S.cargo.stars).reduce((a,b)=>a+b,0)}</div></div>
+ <div class="rc"><div class="l">経営ゲーム</div><div class="v">${S.biz?S.biz.week+'週目':'未開始'}</div></div>
+ <div class="rc"><div class="l">カスタマイズ保存</div><div class="v">${S.vanSlots.length}台</div></div>
+ <div class="rc"><div class="l">装備コレクション</div><div class="v">${Object.values(S.gearCheck).filter(Boolean).length}/${PC.length}</div></div>
+ <div class="rc"><div class="l">お気に入り商品</div><div class="v">${S.pfav.length}件</div></div></div>
+ <h3 style="margin-top:20px">お気に入りツール</h3>${S.favs.length?`<div class="grid">${S.favs.filter(id=>TM[id]).map(id=>toolCard(TM[id])).join('')}</div>`:'<p class="small mute">まだありません。</p>'}
+ <div class="note">実績やレベルはこの端末のブラウザにのみ保存されます。課金やガチャ要素はありません。</div></div>`}
+
+// ===== 設定 =====
+function vConfig(){return crumb('設定')+`<div class="wrap">${head('設定','表示・プラン（デモ）・データの管理。')}
+ <div class="grid"><div class="card"><h3>表示モード</h3><div class="row">${[['','端末に合わせる'],['light','ライト'],['dark','ダーク']].map(t=>`<button class="chip ${S.theme===t[0]?'on':''}" data-a="settheme" data-x="${t[0]}">${t[1]}</button>`).join('')}</div></div>
+ <div class="card"><h3>会員プラン（デモ切り替え）</h3><p class="small mute">実際の決済は行いません。有料プランの機能を無料で体験できます。</p><div class="row">${PLANS.map(p=>`<button class="chip ${S.plan===p.id?'on':''}" data-a="setplan" data-x="${p.id}">${p.n}</button>`).join('')}</div></div></div>
+ <div class="card" style="margin-top:14px"><h3>データのバックアップ</h3><p class="small">下の内容をコピーして保存しておくと、復元に使えます。</p>
+ <textarea id="bk" rows="4" readonly style="font-size:12px"></textarea><div class="row" style="margin-top:8px"><button class="btn s" data-a="bkmake">バックアップを作成</button><button class="btn s" data-a="copy" data-x="bk">コピー</button></div></div>
+ <div class="card" style="margin-top:14px"><h3>データの復元</h3><p class="small">バックアップの内容を貼り付けるか、ファイルを選んでください。</p><textarea id="rs" rows="4" style="font-size:12px" placeholder="ここに貼り付け"></textarea><input type="file" id="rsf" accept=".json,.txt,application/json" style="margin-top:8px"><button class="btn s p" data-a="restore" style="margin-top:8px">復元する</button></div>
+ <div class="card" style="margin-top:14px;border-color:#e0335a"><h3>全データの削除</h3><p class="small">保存したすべての記録（ツール入力、経費、ゲーム、実績など）を削除します。元に戻せません。</p><button class="btn s" style="border-color:#e0335a;color:#e0335a" data-a="wipe">すべて削除</button></div>
+ <div class="note">公開設定：このデモは検索エンジンに登録されない設定（noindex）です。一般公開時に robots メタタグを変更してください。将来的にPWA（ホーム画面追加・オフライン）対応を予定しています。</div></div>`}
+function afterConfig(){$('#rsf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast('ファイルが大きすぎます');return}const r=new FileReader();r.onload=()=>{$('#rs').value=r.result};r.readAsText(f)})}
+function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('形式が正しくありません');return}
+ if(!o||typeof o!=='object'||o.app!=='kdl'||typeof o.data!=='object'){toast('このサイトのバックアップではありません');return}
+ const d=DEF();for(const k in d){if(k in o.data&&typeof o.data[k]===typeof d[k]||(d[k]===null&&k in o.data))d[k]=o.data[k]}
+ if(!Array.isArray(d.ledger))d.ledger=[];d.ledger=d.ledger.filter(x=>x&&fin(x.amt)&&typeof x.d==='string');
+ S=d;save();applyTheme();toast('復元しました');route()}
+
+// ===== 料金プラン =====
+const PLANS=[{id:'free',n:'無料プラン',p:0,f:['基本計算ツール','商品検索・比較','基本ゲーム（積載パズル1〜50）','基本カスタマイズ（保存1枠）','広告表示あり']},{id:'p480',n:'スタンダード',p:480,f:['広告非表示','詳細利益分析（節約シミュレーション）','カスタマイズ保存枠 5枠','詳細シミュレーション','追加ゲームステージ（51〜100）']},{id:'p980',n:'プロ',p:980,f:['全機能利用','経費管理の拡張（年間レポート）','データ出力機能の拡張','高度なシミュレーション','今後の追加機能']}];
+function vPlans(){return crumb('料金プラン')+`<div class="wrap">${head('料金プラン','料金は仮設定です。デモ版では決済を行わず、各プランを無料で切り替えて体験できます。')}
+ <div class="grid">${PLANS.map(p=>`<div class="card" style="${S.plan===p.id?'border:2px solid var(--or)':''}"><h3>${p.n}</h3><div class="big">${p.p?'月額'+p.p+'円':'0円'}</div><ul class="small">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn s ${S.plan===p.id?'p':''}" data-a="setplan" data-x="${p.id}">${S.plan===p.id?'体験中':'デモで切り替え'}</button></div>`).join('')}</div>
+ <div class="note">実際の決済・会員登録は実装していません。</div></div>`}
+
+// ===== 法務ページ =====
+const LEGAL_KEYS=['about','privacy','terms','disclaimer','ads','contact'];
+const LEGAL={
+about:['運営者情報',`<p>サイト名：軽貨物ドライバー研究所</p><p>運営者：<b>（一般公開前に記入）</b></p><p>所在地・連絡先：<b>（一般公開前に記入）</b></p><p>本サイトは課題提出用のデモ版です。特定企業の公式サービスではなく、いかなる配送事業者とも関係ありません。</p>`],
+privacy:['プライバシーポリシー',`<h3>取得する情報</h3><p>本サイトは会員登録・ログインを必要とせず、氏名・住所などの個人情報を収集しません。入力した数値や記録は、利用者の端末のブラウザ（LocalStorage）にのみ保存され、運営者のサーバーへ送信されません。</p><h3>位置情報</h3><p>位置情報は取得しません。</p><h3>外部サービス</h3><p>表示用フォント（Google Fonts）を読み込みます。一般公開時に広告配信・アクセス解析を導入する場合は、本ポリシーを改定し、利用する事業者と取得情報を明記します。</p><h3>データの削除</h3><p>設定ページからすべてのデータを削除できます。</p>`],
+terms:['利用規約',`<p>1. 本サイトは無料で利用できます（デモ版）。</p><p>2. 計算結果・診断結果は目安であり、正確性を保証しません。</p><p>3. 本サイトの内容を不正に利用する行為、第三者の権利を侵害する行為を禁止します。</p><p>4. ゲーム内通貨・ポイントは現金や他のサービスと交換できません。</p><p>5. 運営者は予告なく内容を変更・終了することがあります。</p>`],
+disclaimer:['免責事項',`<p>計算ツール・利益診断・税金概算は入力値に基づく概算です。税務・法務・保険の判断は、税務署・税理士など専門家や公的機関の情報をご確認ください。</p><p>軽バン工房の装備は架空の配置例であり、実際の車両への取り付け可否や安全性を保証しません。</p><p>積載シミュレーターは簡易シミュレーションであり、実際の積載重量・安全性を保証しません。積載は車検証の最大積載量と法令を守ってください。</p><p>掲載商品はすべて架空のサンプルです。</p>`],
+ads:['広告・アフィリエイトについて',`<p>本サイトは一般公開時に、Google AdSense等の広告配信、Amazonアソシエイト・楽天アフィリエイト等のアフィリエイトプログラムを利用する予定です。</p><p>広告やアフィリエイトリンクを含む箇所には「PR」「広告」と表示し、一般のコンテンツと区別します。操作を妨げる広告や誤クリックを誘う配置は行いません。</p><p>デモ版では広告配信・アフィリエイト登録は行っていません。</p>`],
+contact:['お問い合わせ',`<p>デモ版のため、お問い合わせフォームの送信先は未設定です。一般公開時に、外部フォームサービス等を利用した窓口を設置します。</p><form class="card"><label class="f"><span>内容（送信はされません）</span><textarea rows="4" maxlength="1000" disabled placeholder="一般公開時に利用できます"></textarea></label><button class="btn s" disabled>送信（準備中）</button></form><p class="small mute">顧客情報・配達先・個人情報は書き込まないでください。</p>`]};
+function vLegal(k){return crumb(LEGAL[k][0])+`<div class="wrap" style="max-width:820px">${head(LEGAL[k][0])}<div class="card">${LEGAL[k][1]}<p class="small mute">制定日：${today()}（デモ版）</p></div></div>`}
+// ===== 軽バンカスタマイズ工房（2D・上から/横から） =====
+const VP={shelf:['収納棚',4,1,18000,'#8a8a8a'],box:['収納ボックス',2,2,3500,'#2f7fe0'],fridge:['車載冷蔵庫',2,2,25000,'#e9e9e9'],fan:['扇風機',1,1,3000,'#18a058'],restmat:['休憩用マット',4,3,7000,'#c8a000'],cart:['台車',3,2,9000,'#555555'],net:['荷崩れ防止ネット',1,4,2500,'#ff5a00']};
+const VT={mat:['荷室マット',8000],led:['LED照明',4500],curtain:['カーテン',6000],holder:['スマホホルダー',2500],drink:['ドリンクホルダー',1200],dseat:['運転席シートカバー',5000],pseat:['助手席シートカバー',5000]};
+const CELL=40,OX=20,OY=20,VC=14,VR=6,C0=4;
+const vdef=()=>({body:'#f4f4f4',t:{},col:{mat:'#3a3a3a',dseat:'#ff5a00',pseat:'#ff5a00',curtain:'#222222'},parts:[],view:'top',zoom:1,flip:false});
+let vsel=-1,vdrag=null;
+const V=()=>{if(!S.van||!Array.isArray(S.van.parts))S.van=vdef();return S.van};
+const pd=p=>{const c=VP[p.k];return p.r?[c[2],c[1]]:[c[1],c[2]]};
+function vfits(v,p,x,y,ign){const [w,h]=pd(p);if(x<C0||y<0||x+w>VC||y+h>VR)return false;return v.parts.every((q,i)=>{if(i===ign)return true;const [qw,qh]=pd(q);return x+w<=q.x||q.x+qw<=x||y+h<=q.y||q.y+qh<=y})}
+function vanTop(v,empty,id){const W=VC*CELL+OX*2,H=VR*CELL+OY*2,C=CELL;const t=empty?{}:v.t;
+ let s=`<svg viewBox="0 0 ${W} ${H}" ${id?`id="${id}"`:''} style="width:100%;height:auto;display:block;touch-action:none" role="img" aria-label="軽バン車内を上から見た配置図"><rect x="6" y="8" width="${W-12}" height="${H-16}" rx="34" fill="${esc(v.body)}" stroke="#111" stroke-width="4"/>
+ <rect x="${OX}" y="${OY}" width="${C0*C}" height="${VR*C}" rx="16" fill="#2b2b2b"/><rect x="${OX}" y="${OY}" width="${C*.6}" height="${VR*C}" rx="10" fill="#111"/>
+ <rect x="${OX+C0*C}" y="${OY}" width="${(VC-C0)*C}" height="${VR*C}" fill="${t.mat?esc(v.col.mat):'#cfcfcf'}"/>`;
+ for(let x=C0+1;x<VC;x++)s+=`<path d="M${OX+x*C} ${OY}v${VR*C}" stroke="#000" stroke-opacity=".12"/>`;for(let y=1;y<VR;y++)s+=`<path d="M${OX+C0*C} ${OY+y*C}h${(VC-C0)*C}" stroke="#000" stroke-opacity=".12"/>`;
+ s+=`<rect x="${OX+1.2*C}" y="${OY+.3*C}" width="${2.4*C}" height="${2.4*C}" rx="12" fill="${t.dseat?esc(v.col.dseat):'#555'}" stroke="#111" stroke-width="2"/><rect x="${OX+1.2*C}" y="${OY+3.3*C}" width="${2.4*C}" height="${2.4*C}" rx="12" fill="${t.pseat?esc(v.col.pseat):'#555'}" stroke="#111" stroke-width="2"/>
+ <circle cx="${OX+1*C}" cy="${OY+1.5*C}" r="${.55*C}" fill="none" stroke="#ddd" stroke-width="5"/><text x="${OX+1.5*C}" y="${OY+1.6*C}" font-size="13" fill="#fff">運転席</text><text x="${OX+1.5*C}" y="${OY+4.6*C}" font-size="13" fill="#fff">助手席</text>`;
+ if(t.holder)s+=`<rect x="${OX+.1*C}" y="${OY+.4*C}" width="${.4*C}" height="${.7*C}" rx="3" fill="#ff5a00"/>`;
+ if(t.drink)s+=`<circle cx="${OX+3.9*C}" cy="${OY+3*C}" r="${.22*C}" fill="#2f7fe0" stroke="#fff" stroke-width="2"/>`;
+ if(t.led)s+=`<rect x="${OX+C0*C}" y="${OY}" width="${(VC-C0)*C}" height="${VR*C}" fill="#fff3a0" opacity=".3"/>`+[6,9,12].map(x=>`<circle cx="${OX+x*C}" cy="${OY+3*C}" r="7" fill="#fff8c4" stroke="#c8a000"/>`).join('');
+ if(t.curtain)s+=`<rect x="${OX+C0*C-5}" y="${OY}" width="9" height="${VR*C}" fill="${esc(v.col.curtain)}"/>`;
+ if(!empty)v.parts.forEach((p,i)=>{const [w,h]=pd(p);const c=VP[p.k];s+=`<g data-pi="${i}" style="cursor:grab"><rect x="${OX+p.x*C+2}" y="${OY+p.y*C+2}" width="${w*C-4}" height="${h*C-4}" rx="6" fill="${esc(p.c||c[4])}" stroke="${i===vsel?'#ff5a00':'#111'}" stroke-width="${i===vsel?5:2}" ${i===vsel?'stroke-dasharray="8 4"':''}/><text x="${OX+(p.x+w/2)*C}" y="${OY+(p.y+h/2)*C+5}" text-anchor="middle" font-size="${w*h<2?10:13}" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${c[0].slice(0,w*h<2?2:6)}</text></g>`});
+ s+=`<text x="${OX+4}" y="${H-4}" font-size="12" fill="#111">◀ 前</text><text x="${W-60}" y="${H-4}" font-size="12" fill="#111">後ろ ▶</text></svg>`;return s}
+function vTotal(v){return v.parts.reduce((a,p)=>a+VP[p.k][3],0)+Object.keys(VT).filter(k=>v.t[k]).reduce((a,k)=>a+VT[k][1],0)}
+function vVan(){const v=V();const slots=premium()?5:1;
+ return crumb('軽バンカスタマイズ工房')+`<div class="wrap">${head('軽バンカスタマイズ工房','オリジナルの架空軽バンの車内を、上から見た配置図で自由にカスタマイズ。','var(--or)')}
+ <div class="note">3D表示は今後対応予定のため、現在は操作できる2D表示（上から・横から）で提供しています。装備・価格はすべて架空の例で、実際の車両への取り付け可否や安全性を保証するものではありません。</div>
+ <div class="chips">${[['top','上から（配置）'],['side','横から（外観）'],['cmp','カスタマイズ前後の比較']].map(x=>`<button class="chip ${v.view===x[0]?'on':''}" data-a="vview" data-x="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="two" style="margin-top:10px"><div class="card" style="padding:10px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small mute" id="vhint"></span><span class="row"><button class="btn s" data-a="vzoom" data-x="-1" aria-label="縮小">−</button><button class="btn s" data-a="vzoom" data-x="1" aria-label="拡大">＋</button><button class="btn s" data-a="vflip">向き反転</button></span></div>
+ <div class="scroll" style="background:var(--soft);border-radius:12px;padding:8px"><div id="vstage" style="width:${v.zoom*100}%;min-width:100%"></div></div><div id="vtools" style="margin-top:8px"></div></div>
+ <div><div class="card"><h3>パーツを追加</h3><div class="row">${Object.entries(VP).map(([k,c])=>`<button class="btn s" data-a="vadd" data-x="${k}">${ic('plus',14)}${c[0]}<span class="u">${yen(c[3])}</span></button>`).join('')}</div>
+ <h3 style="margin-top:14px">装備のオン・オフ</h3><div class="row">${Object.entries(VT).map(([k,c])=>`<button class="btn s ${v.t[k]?'k':''}" data-a="vtog" data-x="${k}">${v.t[k]?'✓ ':''}${c[0]}</button>`).join('')}</div>
+ <h3 style="margin-top:14px">カラー</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px">${[['body','車体カラー',v.body],['mat','荷室マット',v.col.mat],['dseat','運転席',v.col.dseat],['pseat','助手席',v.col.pseat],['curtain','カーテン',v.col.curtain]].map(x=>`<label class="f"><span>${x[1]}</span><input type="color" data-vc="${x[0]}" value="${esc(x[2])}" style="padding:2px"></label>`).join('')}</div></div>
+ <div class="card" style="margin-top:14px"><h3>装備一覧と合計費用</h3><div id="vlist"></div></div>
+ <div class="card" style="margin-top:14px"><h3>保存（${S.vanSlots.length}/${slots}枠）</h3><div class="row"><input id="vname" maxlength="20" placeholder="名前（例：夏仕様）" style="flex:1"><button class="btn s p" data-a="vsave">保存</button></div>
+ ${S.vanSlots.map((s,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(s.name)} <span class="u">${esc(s.date)}</span></span><span class="row"><button class="btn s" data-a="vload" data-x="${i}">読み込む</button><button class="btn s" data-a="vslotdel" data-x="${i}" aria-label="削除">${ic('trash',16)}</button></span></div>`).join('')}
+ ${premium()?'':'<p class="small mute">保存枠の追加（5枠）は有料プラン機能です。<a href="#plans">デモで体験</a></p>'}<button class="btn s" data-a="vreset" style="margin-top:8px">すべてリセット</button></div></div></div></div>`}
+function drawVan(){const v=V();const st=$('#vstage');if(!st)return;
+ if(v.view==='top'){st.innerHTML=`<div style="${v.flip?'transform:scaleY(-1)':''}">${vanTop(v,false,'vsvg')}</div>`;$('#vhint').textContent='パーツをドラッグで移動・タップで選択'}
+ else if(v.view==='side'){st.innerHTML=vanSVG(v.body,{curtain:v.t.curtain,curtainC:v.col.curtain,led:v.t.led,flip:v.flip});$('#vhint').textContent='外観（横から）'}
+ else{st.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))"><div><b>カスタマイズ前</b>${vanSVG('#f4f4f4')}${vanTop({...vdef()},true)}</div><div><b>カスタマイズ後</b>${vanSVG(v.body,{curtain:v.t.curtain,curtainC:v.col.curtain,led:v.t.led})}${vanTop(v,false)}</div></div>`;$('#vhint').textContent='前後比較'}
+ const p=v.parts[vsel];$('#vtools').innerHTML=p&&v.view==='top'?`<div class="row"><b>${VP[p.k][0]}</b><button class="btn s" data-a="vrot">${ic('rot',16)}回転</button><label class="row small">色<input type="color" data-vc="part" value="${esc(p.c||VP[p.k][4])}" style="width:52px;padding:2px"></label><button class="btn s" data-a="vdel">${ic('trash',16)}削除</button></div>`:'';
+ const items=[...v.parts.map(p=>[VP[p.k][0],VP[p.k][3]]),...Object.keys(VT).filter(k=>v.t[k]).map(k=>VT[k])];
+ $('#vlist').innerHTML=(items.length?items.map(x=>`<div class="row" style="justify-content:space-between"><span>${x[0]}</span><span>${yen(x[1])}</span></div>`).join(''):'<p class="small mute">まだ装備がありません。</p>')+`<div class="row" style="justify-content:space-between;border-top:2px solid var(--ink);margin-top:8px;padding-top:6px"><b>合計（架空の参考価格）</b><b class="disp" style="font-size:22px">${yen(vTotal(v))}</b></div>`}
+function afterVan(){vsel=-1;drawVan();const st=$('#vstage');
+ st.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-pi]');const v=V();if(v.view!=='top')return;if(!g){if(vsel!==-1){vsel=-1;drawVan()}return}
+  e.preventDefault();const i=+g.dataset.pi;vsel=i;const pt=vpt(e);const p=v.parts[i];vdrag={i,ox:pt.x-p.x,oy:pt.y-p.y,moved:false};drawVan()})}
+function vpt(e){const svg=$('#vsvg');const m=svg.getScreenCTM().inverse();const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return {x:(q.x-OX)/CELL,y:(q.y-OY)/CELL}}
+function vMove(e){if(!vdrag||!$('#vsvg'))return;const v=V();const pt=vpt(e);const p=v.parts[vdrag.i];const nx=Math.round(pt.x-vdrag.ox),ny=Math.round(pt.y-vdrag.oy);if((nx!==p.x||ny!==p.y)&&vfits(v,p,nx,ny,vdrag.i)){p.x=nx;p.y=ny;vdrag.moved=true;drawVan()}}
+function vAdd(k){const v=V();const p={k,x:0,y:0,r:false,c:VP[k][4]};for(const r of [false,true]){p.r=r;for(let y=0;y<VR;y++)for(let x=C0;x<VC;x++)if(vfits(v,p,x,y,-1)){p.x=x;p.y=y;v.parts.push(p);vsel=v.parts.length-1;v.view='top';save();route(1);return}}toast('荷室に空きスペースがありません')}
+
+// ===== 荷室積載シミュレーター / 積載パズル =====
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DIFF=[['初級',6,4,6,150],['中級',7,5,5,180],['上級',8,6,4,210],['超上級',9,7,4,240]];
+const BOX=['#c8915a','#d9a86c','#b97a45','#e0b97f','#a8693a','#ff8a3d','#cf9d63','#e6c08f'];
+function genStage(n,seed){const di=Math.min(3,Math.floor((n-1)/25)),d=DIFF[di],k=(n-1)%25,r=rng(seed||n*7919+13);const W=d[1],H=d[2],mx=Math.max(2,d[3]-(k>=12?1:0));const out=[];
+ const split=rc=>{const a=rc.w*rc.h;if(a===1||(a<=mx&&Math.max(rc.w,rc.h)<=4&&(a<=2||r()<.55))){out.push(rc);return}
+  let vert=rc.w>rc.h||(rc.w===rc.h&&r()<.5);if(rc.w===1)vert=false;if(rc.h===1)vert=true;
+  if(vert){const c=1+Math.floor(r()*(rc.w-1));split({w:c,h:rc.h});split({w:rc.w-c,h:rc.h})}else{const c=1+Math.floor(r()*(rc.h-1));split({w:rc.w,h:c});split({w:rc.w,h:rc.h-c})}};
+ split({w:W,h:H});
+ const pcs=out.map((p,i)=>{const sw=r()<.5;return{id:i,w:sw?p.h:p.w,h:sw?p.w:p.h,kg:Math.round(p.w*p.h*(4+r()*8)),x:null,y:null,col:BOX[i%BOX.length]}});
+ for(let i=pcs.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pcs[i],pcs[j]]=[pcs[j],pcs[i]]}
+ return{W,H,pcs,time:Math.max(90,d[4]-k*2),diff:d[0]}}
+let CG=null,cgTab='game',cgDiff=0,cgDrag=null;
+function stopCargo(){if(CG&&CG.timer){clearInterval(CG.timer);CG.timer=null}}
+function cfits(p,x,y){if(x<0||y<0||x+p.w>CG.W||y+p.h>CG.H)return false;return CG.pcs.every(q=>q===p||q.x===null||x+p.w<=q.x||q.x+q.w<=x||y+p.h<=q.y||q.y+q.h<=y)}
+function simDefault(){return{mode:'sim',W:9,H:7,limit:350,pcs:[[2,2,15],[2,2,15],[2,1,8],[2,1,8],[1,1,3],[1,1,3],[4,1,10],[3,2,20]].map((a,i)=>({id:i,w:a[0],h:a[1],kg:a[2],x:null,y:null,col:BOX[i%BOX.length]})),sel:null}}
+function vCargo(){return crumb('荷室積載シミュレーター・積載パズル')+`<div class="wrap">${head('積載パズル＆荷室シミュレーター','荷物をドラッグして荷室に配置。ゲームモードは全100ステージとデイリーチャレンジ。','var(--fun)')}
+ <div class="chips">${[['game','ゲームモード'],['sim','積載シミュレーター']].map(x=>`<button class="chip ${cgTab===x[0]?'on':''}" data-a="cgtab" data-x="${x[0]}">${x[1]}</button>`).join('')}</div><div id="cgbody" style="margin-top:12px"></div>
+ <div class="note">荷物・荷室サイズ・重量はすべて架空の設定です。本機能は簡易シミュレーションであり、実際の積載の安全性を保証しません。実車では車検証の最大積載量を守ってください。</div></div>`}
+function afterCargo(){if(cgTab==='sim'){if(!S.cargo.sim)S.cargo.sim=simDefault();CG=S.cargo.sim;CG.mode='sim';drawPlay()}else if(CG&&CG.mode!=='sim'&&!CG.done&&CG.left>0){drawPlay();startTimer()}else{CG=null;drawSelect()}}
+function drawSelect(){const fr=premium();const dk=today();
+ $('#cgbody').innerHTML=`<div class="card" style="background:#111;color:#fff;border:0"><div class="row" style="justify-content:space-between"><div><span class="tag or">デイリーチャレンジ</span><div class="disp" style="font-size:22px;margin-top:6px">${dk}</div><div class="small" style="color:#aaa">本日のベスト：${S.cargo.daily[dk]?S.cargo.daily[dk]+'点':'未挑戦'}</div></div><button class="btn p" data-a="cgdaily">挑戦する</button></div></div>
+ <div class="chips" style="margin-top:14px">${DIFF.map((d,i)=>`<button class="chip ${cgDiff===i?'on':''}" data-a="cgdiff" data-x="${i}">${d[0]}（${i*25+1}〜${i*25+25}）</button>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:10px">${Array.from({length:25},(_,j)=>{const n=cgDiff*25+j+1;const lock=n>50&&!fr;const st=S.cargo.stars[n]||0;return `<button class="card" style="padding:8px;text-align:center;cursor:pointer;${st?'border-color:var(--or)':''};${lock?'opacity:.45':''}" data-a="cgstage" data-x="${n}"><b class="disp">${n}</b><div class="small" style="color:var(--or)">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div></button>`}).join('')}</div>
+ ${!fr&&cgDiff>=2?'<p class="small mute">ステージ51〜100は有料プランの追加ステージです。<a href="#plans">デモで体験できます</a>。</p>':''}<p class="small mute">クリア ${Object.keys(S.cargo.best).length}/100　獲得★ ${Object.values(S.cargo.stars).reduce((a,b)=>a+b,0)}/300</p>`}
+function startStage(n,daily){stopCargo();const seed=daily?+today().replace(/-/g,''):0;const g=genStage(daily?30:n,seed);CG={mode:daily?'daily':'stage',stage:n,...g,left:g.time,sel:null,done:false};drawPlay();startTimer()}
+function startTimer(){stopCargo();CG.timer=setInterval(()=>{if(!CG||CG.done)return stopCargo();CG.left--;const el=$('#cgtime');if(el)el.textContent=CG.left+'秒';if(CG.left<=0){stopCargo();CG.done=true;modal(`<h3>時間切れ…</h3><p>もう一度挑戦してみましょう。</p><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="cgquit">ステージ選択へ</button><button class="btn s p" data-a="cgretry">リトライ</button></div>`)}},1000)}
+let cell=40;
+function drawPlay(){const b=$('#cgbody');if(!b||!CG)return;const sim=CG.mode==='sim';
+ const wrapW=Math.min(b.clientWidth||340,760);cell=clamp(Math.floor((wrapW-4)/CG.W),26,60);
+ const placed=CG.pcs.filter(p=>p.x!==null),area=placed.reduce((a,p)=>a+p.w*p.h,0),kg=placed.reduce((a,p)=>a+p.kg,0),tot=CG.W*CG.H,over=sim&&kg>CG.limit;
+ const sel=CG.pcs.find(p=>p.id===CG.sel);const tc=Math.min(cell*.7,34);
+ b.innerHTML=`${sim?`<details class="card" style="margin-bottom:10px"><summary><b>荷室と荷物の設定</b></summary><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:0 10px;margin-top:10px">
+  <label class="f"><span>荷室の幅 <span class="u">マス(4〜14)</span></span><input type="number" id="sW" value="${CG.W}" min="4" max="14"></label><label class="f"><span>荷室の奥行 <span class="u">マス(3〜10)</span></span><input type="number" id="sH" value="${CG.H}" min="3" max="10"></label><label class="f"><span>積載上限（設定値） <span class="u">kg</span></span><input type="number" id="sL" value="${CG.limit}" min="1"></label></div><button class="btn s" data-a="cgsize">荷室サイズを反映</button>
+  <h3 style="margin-top:12px">荷物を追加</h3><div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px"><label class="f"><span>幅</span><input type="number" id="aW" value="2" min="1"></label><label class="f"><span>奥行</span><input type="number" id="aH" value="1" min="1"></label><label class="f"><span>kg</span><input type="number" id="aK" value="8" min="0"></label><label class="f"><span>個数</span><input type="number" id="aN" value="1" min="1" max="20"></label></div>
+  <div class="row"><button class="btn s p" data-a="cgadd">追加</button>${[['小箱',1,1,3],['中箱',2,1,8],['大箱',2,2,15],['長物',4,1,10]].map(x=>`<button class="btn s" data-a="cgpreset" data-x="${x.slice(1).join(',')}">${x[0]}</button>`).join('')}</div><p class="small mute">1マス＝20cm四方として表示（架空の目安）。</p></details>`
+ :`<div class="row" style="justify-content:space-between"><b class="disp">${CG.mode==='daily'?'デイリー '+today():'ステージ '+CG.stage}　<span class="tag">${CG.diff}</span></b><span class="disp" style="font-size:24px;color:var(--or)" id="cgtime">${CG.left}秒</span></div>`}
+ <div class="res" style="margin:10px 0"><div class="rc ${area===tot?'hi':''}"><div class="l">積載率</div><div class="v">${pct(area/tot)}</div></div><div class="rc"><div class="l">残りスペース</div><div class="v">${tot-area}マス</div></div><div class="rc" style="${over?'background:#e0335a;color:#fff':''}"><div class="l" style="${over?'color:#fff':''}">総重量${sim?'／上限':''}</div><div class="v">${kg}kg${sim?'／'+CG.limit:''}</div></div></div>
+ ${over?'<p class="err">⚠ 設定した積載上限を超えています</p>':''}
+ <div style="overflow-x:auto"><div id="board" style="position:relative;width:${CG.W*cell}px;height:${CG.H*cell}px;background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:${cell}px ${cell}px;border:4px solid var(--ink);border-radius:8px;touch-action:none;margin:0 auto">
+ ${placed.map(p=>pcHTML(p,cell,true)).join('')}<span style="position:absolute;left:-2px;top:50%;transform:translate(-100%,-50%);font-size:11px" class="mute">前</span></div></div>
+ <div class="row" style="margin-top:10px">${sel?`<span class="small">選択中：<b>${sel.w}×${sel.h}・${sel.kg}kg</b></span>`:'<span class="small mute">荷物をタップで選択、ドラッグで配置。選んだ後に荷室のマスをタップしても置けます。</span>'}</div>
+ <div class="row" style="margin-top:6px"><button class="btn s" data-a="cgrot" ${sel?'':'disabled'}>${ic('rot',16)}回転</button><button class="btn s" data-a="cgback" ${sel&&sel.x!==null?'':'disabled'}>荷室から出す</button>${sim?`<button class="btn s" data-a="cgdel" ${sel?'':'disabled'}>${ic('trash',16)}削除</button><button class="btn s p" data-a="cgauto">自動配置</button><button class="btn s" data-a="cgclear">全部出す</button><button class="btn s" data-a="cgsimreset">初期状態に戻す</button>`:`<button class="btn s" data-a="cgclear">やり直し</button><button class="btn s" data-a="cgquit">やめる</button>`}</div>
+ <h3 style="margin-top:12px">積み込み待ちの荷物（${CG.pcs.length-placed.length}個）</h3><div id="tray" style="display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:8px;background:var(--soft);border-radius:12px">${CG.pcs.filter(p=>p.x===null).map(p=>`<div style="position:relative;width:${p.w*tc}px;height:${p.h*tc}px">${pcHTML(p,tc,false)}</div>`).join('')||'<span class="small mute">すべて積み込みました</span>'}</div>`;
+ if(sim)save()}
+function pcHTML(p,c,abs){return `<div class="pc" data-id="${p.id}" style="position:absolute;${abs?`left:${p.x*c}px;top:${p.y*c}px;`:'left:0;top:0;'}width:${p.w*c}px;height:${p.h*c}px;background:${p.col};border:2px solid ${CG.sel===p.id?'#ff5a00':'#5a3a1a'};${CG.sel===p.id?'box-shadow:0 0 0 3px #ff5a00;':''}border-radius:4px;color:#2a1a08;font-size:11px;font-weight:700;display:grid;place-items:center;text-align:center;line-height:1.1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">${c>=24?`${p.w}×${p.h}<br>${p.kg}kg`:''}</div>`}
+function cgDown(e){if(!CG||!$('#cgbody'))return;const el=e.target.closest('.pc');const bd=e.target.closest('#board');
+ if(!el){if(bd&&CG.sel!==null){const p=CG.pcs.find(q=>q.id===CG.sel);if(p&&p.x===null){const r=$('#board').getBoundingClientRect();const x=Math.floor((e.clientX-r.left-4)/cell),y=Math.floor((e.clientY-r.top-4)/cell);if(cfits(p,x,y)){p.x=x;p.y=y;afterPlace()}else toast('そこには置けません')}}return}
+ e.preventDefault();const p=CG.pcs.find(q=>q.id===+el.dataset.id);const r=el.getBoundingClientRect();const sc=r.width/p.w;
+ cgDrag={p,sx:e.clientX,sy:e.clientY,moved:false,ox:(e.clientX-r.left)/sc,oy:(e.clientY-r.top)/sc,g:null}}
+function cgMove(e){const d=cgDrag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<6)return;e.preventDefault();
+ if(!d.moved){d.moved=true;d.g=document.createElement('div');d.g.style.cssText=`position:fixed;z-index:90;pointer-events:none;width:${d.p.w*cell}px;height:${d.p.h*cell}px;background:${d.p.col};opacity:.85;border:3px solid #18a058;border-radius:4px`;document.body.appendChild(d.g)}
+ const gx=e.clientX-d.ox*cell,gy=e.clientY-d.oy*cell;d.g.style.left=gx+'px';d.g.style.top=gy+'px';const t=cgTarget(gx,gy);d.g.style.borderColor=t&&cfits(d.p,t.x,t.y)?'#18a058':'#e0335a'}
+function cgTarget(gx,gy){const b=$('#board');if(!b)return null;const r=b.getBoundingClientRect();return{x:Math.round((gx-r.left-4)/cell),y:Math.round((gy-r.top-4)/cell),inside:gx+cell/2>=r.left&&gx<=r.right&&gy+cell/2>=r.top&&gy<=r.bottom}}
+function cgUp(e){const d=cgDrag;if(!d)return;cgDrag=null;if(d.g)d.g.remove();
+ if(!d.moved){CG.sel=CG.sel===d.p.id?null:d.p.id;drawPlay();return}
+ const t=cgTarget(e.clientX-d.ox*cell,e.clientY-d.oy*cell);if(!t)return;
+ if(t.inside){const px=d.p.x,py=d.p.y;d.p.x=null;if(cfits(d.p,t.x,t.y)){d.p.x=t.x;d.p.y=t.y;CG.sel=d.p.id;afterPlace();return}d.p.x=px;d.p.y=py;toast('荷物が重なる・はみ出すため置けません')}else{d.p.x=null;d.p.y=null}drawPlay()}
+function afterPlace(){drawPlay();if(CG.mode==='sim'||CG.done)return;if(CG.pcs.every(p=>p.x!==null)){CG.done=true;stopCargo();
+ const ratio=CG.left/CG.time,stars=ratio>=.5?3:ratio>=.25?2:1,score=1000+CG.left*10+stars*100;
+ if(CG.mode==='daily'){const k=today();S.cargo.daily[k]=Math.max(S.cargo.daily[k]||0,score)}else{S.cargo.best[CG.stage]=Math.max(S.cargo.best[CG.stage]||0,score);S.cargo.stars[CG.stage]=Math.max(S.cargo.stars[CG.stage]||0,stars)}
+ save();bump('cargo',20);
+ modal(`<h3>ステージクリア！</h3><div class="disp" style="font-size:34px;color:var(--or)">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>スコア <b>${score}</b> 点（残り${CG.left}秒）<br>ハイスコア ${CG.mode==='daily'?S.cargo.daily[today()]:S.cargo.best[CG.stage]} 点</p>${premium()?'':'<div class="adslot" style="margin:8px 0">ゲーム終了後の広告枠（掲載予定）</div>'}<div class="row" style="justify-content:flex-end"><button class="btn s" data-a="cgquit">ステージ選択へ</button>${CG.mode==='stage'&&CG.stage<100?'<button class="btn s p" data-a="cgnext">次のステージ</button>':''}</div>`)}}
+function autoPlace(){const l=CG.pcs.filter(p=>p.x===null).sort((a,b)=>b.w*b.h-a.w*a.h);let n=0;
+ for(const p of l){let ok=false;for(const rot of [false,true]){if(rot){[p.w,p.h]=[p.h,p.w]}for(let y=0;y<CG.H&&!ok;y++)for(let x=0;x<CG.W&&!ok;x++)if(cfits(p,x,y)){p.x=x;p.y=y;ok=true}if(ok)break}if(!ok)[p.w,p.h]=[p.h,p.w];else n++}
+ drawPlay();toast(`${n}個を自動配置しました${n<l.length?'（入りきらない荷物があります）':''}`)}
+
+// ===== 配送会社経営ゲーム（すべて架空） =====
+const AREAS=[['地元エリア',0,1,3,0],['隣町エリア',800000,1.2,4,2.5],['県内全域',3000000,1.45,5,3],['地方ブロック',15000000,1.8,6,3.5],['全国',60000000,2.3,8,4]];
+const OFFICE=[['小規模事務所',0,2,10000],['中規模事務所',500000,6,25000],['営業所',2000000,15,60000],['物流センター',8000000,40,150000],['本社ビル',30000000,150,400000]];
+const JOBN=['地域スーパーの店舗間便','ネットショップの宅配','部品工場の定期便','書類のスポット便','家具店の配送','ドラッグストアの補充便','農産物直売所の集荷','印刷会社の納品便','花屋の配達','パン工房の朝便'];
+const VANP=900000;
+const vanVal=v=>Math.max(150000,VANP-v.age*5000);
+const assets=b=>b.cash+b.vans.reduce((a,v)=>a+vanVal(v),0);
+const bcap=b=>Math.min(b.vans.length,b.staff.length+1);
+const bused=b=>b.taken.reduce((a,j)=>a+j.u,0);
+function genOffers(b,extra){const n=AREAS[b.area][3]+(b.fx.ad>0?1:0);const mu=Math.max(1,Math.ceil(b.vans.length/3));const mult=AREAS[b.area][2]*(0.8+b.rep*0.1)*(b.fx.busy>0?1.3:1)*(b.fx.slow>0?.75:1);
+ b.offers=Array.from({length:n},()=>({n:JOBN[Math.floor(Math.random()*JOBN.length)],u:1+Math.floor(Math.random()*mu),pay:Math.round(95000*mult*(.85+Math.random()*.35)/1000)*1000}));
+ if(extra)b.offers.unshift(extra)}
+function newBiz(name){const b={name,week:1,cash:1000000,vans:[{age:0}],staff:[],rep:2.5,office:0,area:0,offers:[],taken:[],fx:{fuel:0,busy:0,slow:0,ad:0},log:['会社を設立しました。軽バン1台からのスタートです。'],peak:1900000,goals:{},over:false};genOffers(b);checkGoals(b);return b}
+const GOALS=[['a1','資産100万円',b=>assets(b)>=1e6],['a5','資産500万円',b=>assets(b)>=5e6],['a10','資産1,000万円',b=>assets(b)>=1e7],['a100','資産1億円',b=>assets(b)>=1e8],['v100','車両100台',b=>b.vans.length>=100],['nat','全国展開',b=>b.area>=4]];
+function checkGoals(b){for(const g of GOALS)if(!b.goals[g[0]]&&g[2](b)){b.goals[g[0]]=b.week;if(b.week>1)toast('目標達成：'+g[1])}}
+function bizAuto(b){const free=()=>bcap(b)-bused(b);const l=b.offers.map((o,i)=>({o,i})).sort((a,c)=>c.o.pay-a.o.pay);const take=[];for(const x of l)if(x.o.u<=free()-take.reduce((a,y)=>a+y.o.u,0))take.push(x);take.sort((a,c)=>c.i-a.i).forEach(x=>{b.taken.push(x.o);b.offers.splice(x.i,1)})}
+function bizNext(b){const lv=b.staff.reduce((a,s)=>a+s.lv-1,0)/Math.max(1,b.staff.length);
+ let rev=b.taken.reduce((a,j)=>a+j.pay*j.u,0)*(1+.03*lv);const u=bused(b);const msg=[];
+ const fuel=u*16000*(b.fx.fuel>0?1.2:1),mt=b.vans.length*7000,sal=b.staff.length*65000,rent=OFFICE[b.office][3];
+ let ev=0;if(Math.random()<.4){const r=Math.floor(Math.random()*8);
+  if(r===0){ev=Math.round((50000+Math.random()*150000)/1000)*1000;msg.push(`🔧 車両故障：修理費 ${yen(ev)}`)}
+  else if(r===1){b.fx.fuel=6;msg.push('⛽ 燃料価格上昇：6週間、燃料費が20%増加')}
+  else if(r===2){b.fx.busy=4;b.fx.slow=0;msg.push('📦 繁忙期：4週間、案件単価が30%アップ')}
+  else if(r===3){b.fx.slow=4;b.fx.busy=0;msg.push('🍂 閑散期：4週間、案件単価が25%ダウン')}
+  else if(r===4){b._extra={n:'新規取引先の専属便',u:1,pay:Math.round(95000*AREAS[b.area][2]*1.8/1000)*1000};msg.push('🤝 新規取引：高単価の案件が届きました')}
+  else if(r===5&&b.staff.length){const s=b.staff[Math.floor(Math.random()*b.staff.length)];if(s.lv<5){s.lv++;msg.push('🌱 従業員の成長：スキルがアップしました')}}
+  else if(r===6){rev*=.85;b.rep=Math.max(1,b.rep-.1);msg.push('🌧 天候悪化：遅延対応で売上と評判が少し低下')}
+  else if(r===7){const uu=Math.max(2,bcap(b));b._extra={n:'大型案件（イベント物流）',u:uu,pay:Math.round(95000*AREAS[b.area][2]*1.5/1000)*1000};msg.push(`🏆 大型案件のオファー：${uu}台分の大口案件`)}}
+ const cost=fuel+mt+sal+rent+ev;b.cash+=Math.round(rev-cost);
+ b.rep=clamp(b.rep+(u>0?Math.min(.2,.02*u):-.05),1,5);
+ b.vans.forEach(v=>v.age++);for(const k in b.fx)if(b.fx[k]>0)b.fx[k]--;
+ b.log.unshift(`第${b.week}週：売上 ${yen(rev)}／経費 ${yen(cost)}／損益 ${rev-cost>=0?'+':''}${yen(rev-cost)}`,...msg.reverse());b.log=b.log.slice(0,40);
+ b.week++;b.taken=[];genOffers(b,b._extra);b._extra=null;b.peak=Math.max(b.peak,assets(b));checkGoals(b);
+ if(b.cash<-500000){b.over=true}else if(b.cash<0)toast('資金がマイナスです！倒産に注意');
+ bump('bizw',2)}
+function vBiz(){const b=S.biz;
+ if(!b)return crumb('配送会社経営ゲーム')+`<div class="wrap">${head('配送会社経営ゲーム','架空の配送会社を経営し、全国展開と資産1億円を目指そう。','var(--fun)')}
+ <div class="two"><div class="card"><h3>会社を設立する</h3><label class="f"><span>会社名（20文字まで）</span><input id="bname" maxlength="20" placeholder="例：くまさん運送"></label>
+ <ul class="small"><li>初期資金 100万円</li><li>軽バン1台・従業員0名（社長が運転）</li><li>小規模事務所からスタート</li></ul><button class="btn p" data-a="bstart" style="width:100%">ゲームを始める</button></div>
+ <div>${vanSVG('#ff5a00',{stripe:false})}</div></div><div class="note">ゲーム内の企業・契約・報酬・案件・地域はすべて架空です。ゲーム内通貨は現金化できません。</div></div>`;
+ const a=assets(b),cap=bcap(b),used=bused(b),oc=OFFICE[b.office],na=AREAS[b.area+1],no=OFFICE[b.office+1];
+ return crumb('配送会社経営ゲーム')+`<div class="wrap">${head(esc(b.name),`第${b.week}週 ・ ${AREAS[b.area][0]} ・ ${oc[0]}`,'var(--fun)')}
+ ${b.over?`<div class="card" style="border:2px solid #e0335a"><h3>倒産しました…</h3><p>資金が大きくマイナスになりました。記録：最高資産 ${yen(b.peak)}、${b.week}週。</p><button class="btn p" data-a="breset">新しい会社で再挑戦</button></div>`:''}
+ <div class="res"><div class="rc hi"><div class="l">資金</div><div class="v">${yen(b.cash)}</div></div><div class="rc"><div class="l">資産（資金＋車両）</div><div class="v">${yen(a)}</div></div><div class="rc"><div class="l">評判</div><div class="v">${'★'.repeat(Math.round(b.rep))}${'☆'.repeat(5-Math.round(b.rep))}</div></div><div class="rc"><div class="l">車両／上限</div><div class="v">${b.vans.length}／${oc[2]}台</div></div><div class="rc"><div class="l">従業員</div><div class="v">${b.staff.length}名</div></div><div class="rc"><div class="l">今週の稼働</div><div class="v">${used}／${cap}台</div></div></div>
+ <div class="row small mute" style="margin-top:6px">${b.fx.busy?`<span class="tag or">繁忙期 残${b.fx.busy}週</span>`:''}${b.fx.slow?`<span class="tag">閑散期 残${b.fx.slow}週</span>`:''}${b.fx.fuel?`<span class="tag">燃料高騰 残${b.fx.fuel}週</span>`:''}${b.fx.ad?`<span class="tag">広告効果 残${b.fx.ad}週</span>`:''}</div>
+ <div class="two" style="margin-top:14px"><div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">今週の配送案件</h3><button class="btn s" data-a="bauto" ${b.over?'disabled':''}>おまかせ受注</button></div><p class="small mute">稼働できる台数＝車両数と運転手（従業員＋社長）の少ない方</p>
+ ${b.offers.map((o,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(o.n)}</b><br><span class="small">${o.u}台 × ${yen(o.pay)} ＝ <b>${yen(o.u*o.pay)}</b></span></span><button class="btn s p" data-a="bacc" data-x="${i}" ${o.u>cap-used||b.over?'disabled':''}>受注</button></div>`).join('')||'<p class="small mute">案件はありません</p>'}
+ ${b.taken.length?`<p class="small" style="margin-top:8px"><b>受注済み：</b>${b.taken.map(j=>esc(j.n)+'（'+j.u+'台）').join('、')}</p>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn p" data-a="bnext" ${b.over?'disabled':''}>次の週へ ▶</button><button class="btn s" data-a="b4" ${b.over?'disabled':''}>おまかせで4週進める</button></div></div>
+ <div class="card"><h3>経営アクション</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px">
+ ${[['bbuy','車両購入',VANP,'中古軽バン（架空）'],['bsell','車両売却',-1,b.vans.length>1?'売却額 '+yen(vanVal(b.vans[b.vans.length-1])):'最後の1台は売れません'],['bhire','従業員雇用',100000,'週給 65,000円'],['btrain','従業員育成',80000,b.staff.length?'スキル+1（最大Lv5）':'従業員がいません'],['bad','広告宣伝',150000*(1+b.area),'評判アップ・案件増'],['boffice','事務所拡張',no?no[1]:0,no?no[0]+'（上限'+no[2]+'台）':'最大規模'],['barea','営業エリア拡大',na?na[1]:0,na?na[0]+'（評判★'+na[4]+'以上）':'全国展開済み']].map(x=>`<button class="card" data-a="${x[0]}" style="padding:10px;text-align:left;cursor:pointer" ${b.over?'disabled':''}><b>${x[1]}</b><br><span class="small">${x[2]>0?yen(x[2]):x[2]<0?'':''}</span><br><span class="u">${x[3]}</span></button>`).join('')}</div>
+ <p class="small mute">毎週の固定費：事務所 ${yen(oc[3])}、車両維持 ${yen(b.vans.length*7000)}、給与 ${yen(b.staff.length*65000)}、燃料は稼働1台あたり約16,000円</p></div></div>
+ <div class="two" style="margin-top:14px"><div class="card"><h3>ゲームの目標</h3>${GOALS.map(g=>`<div class="row" style="justify-content:space-between"><span>${b.goals[g[0]]?'🏆':'⬜'} ${g[1]}</span><span class="small mute">${b.goals[g[0]]?(b.goals[g[0]]===1?'設立時':'第'+b.goals[g[0]]+'週'):''}</span></div>`).join('')}</div>
+ <div class="card"><h3>経営ログ</h3><div style="max-height:260px;overflow-y:auto" class="small">${b.log.map(l=>`<p style="margin:4px 0">${esc(l)}</p>`).join('')}</div></div></div>
+ <button class="btn s" data-a="breset" style="margin-top:14px">会社をたたんで最初から</button>
+ <div class="note">ゲーム内の企業・案件・報酬・地域はすべて架空で、実在の配送業界の内部情報を再現したものではありません。ゲーム内通貨は現金化できません。</div>${ad('ゲーム画面の広告枠（掲載予定）')}</div>`}
+function bizAct(a,x){const b=S.biz;if(!b||b.over)return;
+ const pay=(c,m)=>{if(b.cash<c){toast('資金が足りません');return false}b.cash-=c;b.log.unshift(m);return true};
+ if(a==='bacc'){const o=b.offers[+x];if(o&&o.u<=bcap(b)-bused(b)){b.taken.push(o);b.offers.splice(+x,1)}}
+ else if(a==='bauto')bizAuto(b);
+ else if(a==='bnext')bizNext(b);
+ else if(a==='b4'){for(let i=0;i<4&&!b.over;i++){bizAuto(b);bizNext(b)}}
+ else if(a==='bbuy'){if(b.vans.length>=OFFICE[b.office][2])return toast('事務所の駐車枠がいっぱいです。事務所を拡張しましょう');if(pay(VANP,'軽バンを1台購入しました'))b.vans.push({age:0})}
+ else if(a==='bsell'){if(b.vans.length<=1)return toast('最後の1台は売却できません');const v=b.vans.pop();b.cash+=vanVal(v);b.log.unshift(`軽バンを ${yen(vanVal(v))} で売却しました`)}
+ else if(a==='bhire'){if(b.staff.length>=OFFICE[b.office][2]*1.5)return toast('事務所の規模に対して従業員が多すぎます');if(pay(100000,'従業員を1名雇用しました'))b.staff.push({lv:1})}
+ else if(a==='btrain'){const s=b.staff.filter(s=>s.lv<5).sort((p,q)=>p.lv-q.lv)[0];if(!s)return toast('育成できる従業員がいません');if(pay(80000,'従業員研修を実施しました'))s.lv++}
+ else if(a==='bad'){if(pay(150000*(1+b.area),'広告宣伝を実施しました')){b.rep=Math.min(5,b.rep+.3);b.fx.ad=4}}
+ else if(a==='boffice'){const n=OFFICE[b.office+1];if(!n)return toast('最大規模です');if(pay(n[1],n[0]+'へ拡張しました'))b.office++}
+ else if(a==='barea'){const n=AREAS[b.area+1];if(!n)return toast('全国展開済みです');if(b.rep<n[4])return toast(`評判が★${n[4]}以上必要です`);if(pay(n[1],n[0]+'へ営業エリアを拡大しました')){b.area++;genOffers(b)}}
+ b.peak=Math.max(b.peak,assets(b));checkGoals(b);save();checkAch();route(1)}
+
+// ===== 経費管理 =====
+const ACC=['車両費','燃料費','通信費','消耗品費','修繕費','保険料','旅費交通費','支払手数料','研修費','その他'];
+let lgMonth=today().slice(0,7),lgType='out';
+function vLedger(){const L=S.ledger,y=lgMonth.slice(0,4);const mon=L.filter(e=>e.d.startsWith(lgMonth)),yr=L.filter(e=>e.d.startsWith(y));
+ const sum=(l,t)=>l.filter(e=>e.t===t).reduce((a,e)=>a+e.amt,0);
+ const days={};mon.forEach(e=>{days[e.d]=days[e.d]||[0,0];days[e.d][e.t==='in'?0:1]+=e.amt});
+ const months=Array.from({length:12},(_,i)=>{const k=y+'-'+pad(i+1);const l=yr.filter(e=>e.d.startsWith(k));return[(i+1)+'月',sum(l,'in')-sum(l,'out')]});
+ const accs=ACC.map(a=>[a,yr.filter(e=>e.t==='out'&&e.a===a).reduce((s,e)=>s+e.amt,0)]).filter(x=>x[1]>0);
+ const mset=[...new Set([today().slice(0,7),...L.map(e=>e.d.slice(0,7))])].sort().reverse();
+ return crumb('経費管理')+`<div class="wrap">${head('経費管理（個人事業主向け）','売上と経費を記録して、日別・月別・年間で集計。データはこの端末にだけ保存されます。','var(--biz)')}
+ <div class="two"><form class="card" id="lf" novalidate><h3>記録する</h3>
+ <div class="chips">${[['out','経費'],['in','売上']].map(x=>`<button type="button" class="chip ${lgType===x[0]?'on':''}" data-a="ltype" data-x="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 10px;margin-top:8px">
+ <label class="f"><span>日付</span><input type="date" name="d" value="${today()}" required></label>
+ <label class="f"><span>勘定科目</span><select name="a" ${lgType==='in'?'disabled':''}>${lgType==='in'?'<option>売上</option>':ACC.map(a=>`<option>${a}</option>`).join('')}</select></label>
+ <label class="f"><span>金額 <span class="u">円</span></span><input type="number" name="amt" min="1" step="1" inputmode="numeric" placeholder="例：3200"></label></div>
+ <label class="f"><span>メモ（任意・100文字まで）</span><input name="m" maxlength="100" placeholder="例：給油"></label><p class="small mute">顧客名・配達先などの個人情報は入力しないでください。</p>
+ <button class="btn p" data-a="ladd" type="button" style="width:100%">記録する</button></form>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">月別集計</h3><select id="lgm" style="width:auto">${mset.map(m=>`<option ${m===lgMonth?'selected':''}>${m}</option>`).join('')}</select></div>
+ <div class="res" style="margin-top:10px"><div class="rc"><div class="l">売上</div><div class="v">${yen(sum(mon,'in'))}</div></div><div class="rc"><div class="l">経費</div><div class="v">${yen(sum(mon,'out'))}</div></div><div class="rc hi"><div class="l">差引</div><div class="v">${yen(sum(mon,'in')-sum(mon,'out'))}</div></div></div>
+ <h3 style="margin-top:14px">日別集計</h3>${Object.keys(days).length?`<div class="scroll"><table><thead><tr><th>日付</th><th>売上</th><th>経費</th></tr></thead><tbody>${Object.keys(days).sort().map(d=>`<tr><td>${d.slice(5)}</td><td>${yen(days[d][0])}</td><td>${yen(days[d][1])}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small mute">この月の記録はありません。</p>'}</div></div>
+ <div class="card" style="margin-top:14px"><h3>${y}年の集計</h3><div class="res"><div class="rc"><div class="l">年間売上</div><div class="v">${yen(sum(yr,'in'))}</div></div><div class="rc"><div class="l">年間経費</div><div class="v">${yen(sum(yr,'out'))}</div></div><div class="rc hi"><div class="l">年間差引</div><div class="v">${yen(sum(yr,'in')-sum(yr,'out'))}</div></div></div>
+ <h3 style="margin-top:14px">月別の差引</h3>${bars(months)}${accs.length?`<h3 style="margin-top:14px">科目別の経費</h3>${bars(accs)}`:''}</div>
+ <div class="card" style="margin-top:14px"><h3>${lgMonth} の明細（${mon.length}件）</h3>${mon.length?`<div class="scroll"><table class="stack"><thead><tr><th>日付</th><th>区分</th><th>科目</th><th>金額</th><th>メモ</th><th></th></tr></thead><tbody>${mon.sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<tr><td>${esc(e.d)}</td><td>${e.t==='in'?'売上':'経費'}</td><td>${esc(e.a)}</td><td>${yen(e.amt)}</td><td>${esc(e.m)}</td><td><button class="btn s" data-a="ldel" data-x="${esc(e.id)}" aria-label="削除">${ic('trash',16)}</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="small mute">記録はまだありません。</p>'}
+ <div class="row" style="margin-top:12px"><button class="btn s" data-a="lcsv">CSV出力</button><button class="btn s" data-a="lreport">印刷用レポート</button><button class="btn s" style="border-color:#e0335a;color:#e0335a" data-a="lwipe">経費データを全削除</button><a class="btn s" href="#config">バックアップ</a></div><div id="lout"></div></div>
+ <div class="note">この機能は記録・整理を補助するものです。勘定科目の判断や税務上の最終判断は、税務署・税理士にご確認ください。</div>${ad()}</div>`}
+function afterLedger(){$('#lgm').addEventListener('change',e=>{lgMonth=e.target.value;route(1)})}
+function ladd(){const f=$('#lf');const d=f.elements.d.value,amt=+f.elements.amt.value,m=f.elements.m.value.trim().slice(0,100);const a=lgType==='in'?'売上':f.elements.a.value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('日付を入力してください');if(!Number.isInteger(amt)||amt<=0||amt>999999999)return toast('金額は1円以上の整数で入力してください');if(lgType==='out'&&!ACC.includes(a))return toast('勘定科目を選んでください');
+ S.ledger.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:lgType,d,a,amt,m});lgMonth=d.slice(0,7);save();bump('ledger',5);toast('記録しました');route(1)}
+const csvCell=v=>{let s=String(v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+
+// ===== ルーター =====
+const R={home:['',vHome,afterHome,'軽貨物ドライバー向けの無料ツールサイト。利益シミュレーター、ガソリン代計算、配達用品比較、積載パズル、経営ゲーム。'],tools:['便利ツール',vTools,afterTools,'軽貨物ドライバー・個人事業主向けの計算ツール30種。売上、手取り、ガソリン代、車両維持費、税金の概算。'],profit:['利益診断',vProfit,afterProfit,'軽貨物の売上と経費から手取り・実質時給・経費率を診断。'],products:['配達用品の比較',vProducts,afterProducts,'配達員の便利グッズ・夏対策・冬対策の用品を比較。'],gear:['配達装備診断',vGear,afterGear,'季節・天候・予算から配達に必要な装備を診断。'],van:['軽バンカスタマイズ工房',vVan,afterVan,'軽バンの車内カスタマイズ・荷室収納をシミュレーション。'],cargo:['荷室積載シミュレーター・積載パズル',vCargo,afterCargo,'荷物の積載シミュレーターと全100ステージの積載パズルゲーム。'],biz:['配送会社経営ゲーム',vBiz,null,'架空の配送会社を経営するブラウザゲーム。'],ledger:['経費管理',vLedger,afterLedger,'個人事業主の経費管理。売上・経費の記録、集計、CSV出力。'],articles:['知識・記事',vArticles,null,'軽貨物の開業・経費・安全対策の基礎知識。'],mypage:['マイページ',vMypage,null,'レベル・実績・ミッション。'],config:['設定',vConfig,afterConfig,'表示設定とデータのバックアップ。'],plans:['料金プラン',vPlans,null,'料金プラン（仮設定）。']};
+let curKey='home';
+function route(keep){const y=scrollY;stopCargo();cgDrag=null;vdrag=null;
+ let h=decodeURIComponent(location.hash.slice(1))||'home',key=h,html,title,after,desc;
+ if(h.startsWith('tool-')&&TM[h.slice(5)]){const id=h.slice(5);key='tools';html=vTool(id);title=TM[id].n;desc=TM[id].d+'。計算式と前提条件つき。';after=()=>afterTool(id)}
+ else if(LEGAL[h]){html=vLegal(h);title=LEGAL[h][0];desc=title}
+ else{if(!R[h])key='home';const r=R[key];html=r[1]();title=r[0];after=r[2];desc=r[3]}
+ curKey=key;$('#app').innerHTML=html;
+ document.title=title?title+'｜軽貨物ドライバー研究所':'軽貨物ドライバー研究所｜稼ぐ、節約する、学ぶ、楽しむ。';
+ $('meta[name=description]').setAttribute('content',desc||'');navs(key);if(after)after();window.scrollTo(0,keep?y:0)}
+
+// ===== テーマ =====
+function applyTheme(){const r=document.documentElement;if(S.theme)r.dataset.theme=S.theme;else delete r.dataset.theme;const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;$('#thb').innerHTML=ic(dark?'sun':'moon');$('#mnb').innerHTML=ic('menu')}
+
+// ===== イベント =====
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,x=el.dataset.x;
+ if(el.tagName==='BUTTON'&&el.closest('a'))e.preventDefault();
+ switch(a){
+ case 'theme':{const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dark?'light':'dark';save();applyTheme();break}
+ case 'menu':$('#drawer').classList.add('open');break;
+ case 'close':$('#drawer').classList.remove('open');break;
+ case 'mclose':closeModal();break;
+ case 'askok':closeModal();if(askCb){const c=askCb;askCb=null;c()}break;
+ case 'fav':e.preventDefault();e.stopPropagation();S.favs=S.favs.includes(x)?S.favs.filter(i=>i!==x):[...S.favs,x];save();toast(S.favs.includes(x)?'お気に入りに追加しました':'お気に入りから外しました');route(1);break;
+ case 'season':$$('#seasonTabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.x===x));$('#seasonBox').innerHTML=seasonCards(x);break;
+ case 'gocat':pf={cat:x,season:'',price:'',q:''};if(curKey==='products')drawProducts();else location.hash='products';break;
+ case 'tcat':toolCat=x;$$('.chips .chip[data-a=tcat]').forEach(c=>c.classList.toggle('on',c.dataset.x===x));drawTools();break;
+ case 'treset':delete S.toolIn[x];save();route(1);break;
+ case 'diag':diag();break;
+ case 'plandemo':S.plan='p480';save();toast('スタンダードプランをデモ体験中');route(1);break;
+ case 'pfav':S.pfav=S.pfav.includes(x)?S.pfav.filter(i=>i!==x):[...S.pfav,x];save();drawProducts();break;
+ case 'cmp':if(S.cmp.includes(x))S.cmp=S.cmp.filter(i=>i!==x);else if(S.cmp.length>=5){toast('比較は最大5商品までです');break}else S.cmp.push(x);save();checkAch();drawProducts();break;
+ case 'cmpclear':S.cmp=[];save();drawProducts();break;
+ case 'gearrun':gearRun();break;
+ case 'settheme':S.theme=x;save();applyTheme();route(1);break;
+ case 'setplan':S.plan=x;save();toast(PLANS.find(p=>p.id===x).n+'に切り替えました（デモ）');route(1);break;
+ case 'bkmake':$('#bk').value=JSON.stringify({app:'kdl',ver:1,date:today(),data:S});toast('バックアップを作成しました');break;
+ case 'copy':{const t=$('#'+x);if(!t||!t.value){toast('先に作成してください');break}navigator.clipboard.writeText(t.value).then(()=>toast('コピーしました')).catch(()=>{t.select();toast('選択しました。長押しでコピーしてください')});break}
+ case 'restore':ask('現在のデータを上書きして復元します。よろしいですか？',()=>restore($('#rs').value),'復元する');break;
+ case 'wipe':ask('すべてのデータを削除します。元に戻せません。',()=>{try{localStorage.removeItem(KEY)}catch(_){}S=DEF();CG=null;applyTheme();toast('すべてのデータを削除しました');route()},'削除する');break;
+ // 工房
+ case 'vview':V().view=x;save();route(1);break;
+ case 'vzoom':{const v=V();v.zoom=clamp(Math.round((v.zoom+(+x)*.25)*100)/100,1,2);save();$('#vstage').style.width=v.zoom*100+'%';break}
+ case 'vflip':V().flip=!V().flip;save();drawVan();break;
+ case 'vadd':vAdd(x);break;
+ case 'vtog':{const v=V();v.t[x]=!v.t[x];save();route(1);break}
+ case 'vrot':{const v=V(),p=v.parts[vsel];if(!p)break;p.r=!p.r;if(!vfits(v,p,p.x,p.y,vsel)){p.r=!p.r;toast('回転するスペースがありません')}save();drawVan();break}
+ case 'vdel':{const v=V();if(vsel>=0){v.parts.splice(vsel,1);vsel=-1;save();drawVan()}break}
+ case 'vsave':{const max=premium()?5:1;if(S.vanSlots.length>=max){toast(`保存枠がいっぱいです（${max}枠）`);break}const n=($('#vname').value.trim()||'マイ軽バン'+(S.vanSlots.length+1)).slice(0,20);S.vanSlots.push({name:n,date:today(),data:JSON.parse(JSON.stringify(V()))});save();checkAch();toast('保存しました');route(1);break}
+ case 'vload':{const s=S.vanSlots[+x];if(s){S.van=JSON.parse(JSON.stringify(s.data));vsel=-1;save();toast('読み込みました');route(1)}break}
+ case 'vslotdel':ask('この保存データを削除しますか？',()=>{S.vanSlots.splice(+x,1);save();route(1)},'削除する');break;
+ case 'vreset':ask('カスタマイズをリセットしますか？',()=>{S.van=vdef();vsel=-1;save();route(1)},'リセット');break;
+ // 積載
+ case 'cgtab':cgTab=x;stopCargo();CG=null;route(1);break;
+ case 'cgdiff':cgDiff=+x;drawSelect();break;
+ case 'cgstage':if(+x>50&&!premium()){modal(`<h3>追加ステージ</h3><p>ステージ51〜100は有料プラン（月額480円・仮）の機能です。デモ版では無料で体験できます。</p><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="mclose">閉じる</button><button class="btn s p" data-a="cgunlock" data-x="${x}">デモで体験する</button></div>`);break}startStage(+x);break;
+ case 'cgunlock':S.plan='p480';save();closeModal();startStage(+x);break;
+ case 'cgdaily':startStage(0,true);break;
+ case 'cgrot':{const p=CG&&CG.pcs.find(q=>q.id===CG.sel);if(!p)break;[p.w,p.h]=[p.h,p.w];if(p.x!==null){const ox=p.x;p.x=null;if(cfits(p,ox,p.y))p.x=ox;else{[p.w,p.h]=[p.h,p.w];p.x=ox;toast('回転するスペースがありません')}}drawPlay();break}
+ case 'cgback':{const p=CG&&CG.pcs.find(q=>q.id===CG.sel);if(p){p.x=null;p.y=null;drawPlay()}break}
+ case 'cgdel':{if(!CG)break;CG.pcs=CG.pcs.filter(q=>q.id!==CG.sel);CG.sel=null;drawPlay();break}
+ case 'cgauto':autoPlace();break;
+ case 'cgclear':if(CG){CG.pcs.forEach(p=>{p.x=null;p.y=null});drawPlay()}break;
+ case 'cgsimreset':ask('シミュレーターを初期状態に戻しますか？',()=>{S.cargo.sim=simDefault();CG=S.cargo.sim;save();drawPlay()},'戻す');break;
+ case 'cgsize':{const W=Math.round(+$('#sW').value),H=Math.round(+$('#sH').value),L=+$('#sL').value;if(!(W>=4&&W<=14&&H>=3&&H<=10)){toast('幅は4〜14、奥行は3〜10マスで入力してください');break}if(!(L>0&&L<=100000)){toast('積載上限は正の数で入力してください');break}CG.W=W;CG.H=H;CG.limit=L;CG.pcs.forEach(p=>{if(p.x!==null&&(p.x+p.w>W||p.y+p.h>H)){p.x=null;p.y=null}});drawPlay();toast('反映しました');break}
+ case 'cgadd':case 'cgpreset':{let w,h,k,n=1;if(a==='cgpreset')[w,h,k]=x.split(',').map(Number);else{w=Math.round(+$('#aW').value);h=Math.round(+$('#aH').value);k=+$('#aK').value;n=Math.round(+$('#aN').value)}
+  if(!(w>=1&&h>=1&&w<=CG.W&&h<=CG.W&&k>=0&&k<=10000&&n>=1&&n<=20)){toast('サイズは荷室以内、重量は0以上、個数は1〜20で入力してください');break}if(CG.pcs.length+n>60){toast('荷物は60個までです');break}
+  let id=CG.pcs.reduce((m,p)=>Math.max(m,p.id),-1);for(let i=0;i<n;i++){id++;CG.pcs.push({id,w,h,kg:k,x:null,y:null,col:BOX[id%BOX.length]})}drawPlay();break}
+ case 'cgquit':closeModal();stopCargo();CG=null;cgTab='game';route(1);break;
+ case 'cgretry':closeModal();startStage(CG.stage,CG.mode==='daily');break;
+ case 'cgnext':closeModal();{const n=CG.stage+1;if(n>50&&!premium()){CG=null;route(1);toast('51以降は有料プラン（デモ体験可）です');break}cgDiff=Math.min(3,Math.floor((n-1)/25));startStage(n)}break;
+ // 経営ゲーム
+ case 'bstart':{const n=$('#bname').value.trim().slice(0,20);if(!n){toast('会社名を入力してください');break}S.biz=newBiz(n);save();bump('biz',10);route();break}
+ case 'breset':ask('会社のデータを削除して最初からやり直しますか？',()=>{S.biz=null;save();route()},'やり直す');break;
+ case 'bacc':case 'bauto':case 'bnext':case 'b4':case 'bbuy':case 'bsell':case 'bhire':case 'btrain':case 'bad':case 'boffice':case 'barea':bizAct(a,x);break;
+ // 経費
+ case 'ltype':lgType=x;route(1);break;
+ case 'ladd':ladd();break;
+ case 'ldel':ask('この記録を削除しますか？',()=>{S.ledger=S.ledger.filter(e=>e.id!==x);save();route(1)},'削除する');break;
+ case 'lwipe':ask('経費管理のデータをすべて削除しますか？',()=>{S.ledger=[];save();route(1)},'削除する');break;
+ case 'lcsv':{const rows=[['日付','区分','勘定科目','金額','メモ'],...[...S.ledger].sort((p,q)=>p.d.localeCompare(q.d)).map(e=>[e.d,e.t==='in'?'売上':'経費',e.a,e.amt,e.m])];$('#lout').innerHTML=`<p class="small" style="margin-top:12px">CSVの内容です。コピーして表計算ソフトに貼り付けてください。</p><textarea id="csvt" rows="6" readonly style="font-size:12px">${esc(rows.map(r=>r.map(csvCell).join(',')).join('\n'))}</textarea><button class="btn s" data-a="copy" data-x="csvt" style="margin-top:6px">コピー</button>`;break}
+ case 'lreport':{if(S.plan!=='p980'){modal(`<h3>印刷用の年間レポート</h3><p>年間収支レポートはプロプラン（月額980円・仮）の機能です。デモ版では無料で体験できます。</p><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="mclose">閉じる</button><button class="btn s p" data-a="setplan" data-x="p980">デモで体験する</button></div>`);break}
+  const y=lgMonth.slice(0,4),yr=S.ledger.filter(e=>e.d.startsWith(y));const s=t=>yr.filter(e=>e.t===t).reduce((a,e)=>a+e.amt,0);
+  modal(`<h3>${y}年 収支レポート</h3><table><tbody><tr><th>年間売上</th><td>${yen(s('in'))}</td></tr><tr><th>年間経費</th><td>${yen(s('out'))}</td></tr><tr><th>差引</th><td><b>${yen(s('in')-s('out'))}</b></td></tr>${ACC.map(a=>{const v=yr.filter(e=>e.t==='out'&&e.a===a).reduce((t,e)=>t+e.amt,0);return v?`<tr><td>${a}</td><td>${yen(v)}</td></tr>`:''}).join('')}</tbody></table><p class="small mute">作成日 ${today()}　軽貨物ドライバー研究所（記録補助用・税務書類ではありません）</p><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="mclose">閉じる</button><button class="btn s p" data-a="lprint">印刷</button></div>`);break}
+ case 'lprint':try{window.print()}catch(_){}toast('印刷画面が開かない場合は、公開後のサイトでお試しください');break;
+ }
+});
+document.addEventListener('change',e=>{const k=e.target.dataset?.gc;if(k){S.gearCheck[k]=e.target.checked;save()}});
+document.addEventListener('input',e=>{const k=e.target.dataset?.vc;if(!k)return;const v=V();const c=e.target.value;if(!/^#[0-9a-f]{6}$/i.test(c))return;
+ if(k==='body')v.body=c;else if(k==='part'){if(v.parts[vsel])v.parts[vsel].c=c}else v.col[k]=c;save();drawVan()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#cgbody'))cgDown(e)});
+window.addEventListener('pointermove',e=>{cgMove(e);if(vdrag)vMove(e)},{passive:false});
+window.addEventListener('pointerup',e=>{cgUp(e);if(vdrag){vdrag=null;save()}});
+window.addEventListener('pointercancel',()=>{if(cgDrag&&cgDrag.g)cgDrag.g.remove();cgDrag=null;vdrag=null});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#drawer').classList.remove('open')}});
+window.addEventListener('hashchange',()=>route());
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(curKey==='cargo'&&CG&&!cgDrag)drawPlay()},200)});
+
+// ===== 起動 =====
+applyTheme();visit();route();
+document.addEventListener('submit',e=>e.preventDefault());
+
+}
+</script>
+</body>
+</html>
